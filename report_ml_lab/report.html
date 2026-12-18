@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>PyHunter - Rapport d'analyse</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:1000px;color:#1b2a41;padding:0 1rem}
+ h1{margin-bottom:0} .sub{color:#667;margin-top:.2rem}
+ table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #d5dbe3;padding:.45rem .6rem;text-align:left;font-size:.9rem;vertical-align:top}
+ th{background:#eef2f7}
+ .sev{padding:.1rem .5rem;border-radius:4px;color:#fff;font-weight:600}
+ .faible{background:#4caf50}.moyenne{background:#f5a623}.haute{background:#e8590c}.critique{background:#c92a2a}
+ .card{display:inline-block;border:1px solid #d5dbe3;border-radius:8px;padding:.6rem 1.2rem;margin:.3rem .8rem .3rem 0;text-align:center}
+ .card b{display:block;font-size:1.6rem} code{background:#eef2f7;padding:0 .25rem;border-radius:3px}
+ .note{color:#c92a2a;font-weight:600}
+ .top{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+ .incident{border:1px solid #d5dbe3;border-left:5px solid #c92a2a;border-radius:8px;padding:.7rem 1rem;margin:.7rem 0;background:#fafbfc}
+ .incident.haute{border-left-color:#e8590c}.incident.moyenne{border-left-color:#f5a623}.incident.faible{border-left-color:#4caf50}
+ .chain{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+ .phase{background:#1b2a41;color:#fff;padding:.22rem .7rem;border-radius:16px;font-size:.82rem;font-weight:600}
+ .arrow{color:#8a93a0;font-weight:700}
+ .story{margin:.35rem 0;color:#333} .tag{color:#667;font-size:.85rem}
+ .complete{background:#c92a2a;color:#fff;border-radius:10px;padding:.05rem .5rem;font-size:.72rem;font-weight:700;margin-left:.4rem}
+</style>
+</head>
+<body>
+<h1>PyHunter - Rapport d'analyse</h1>
+<p class="sub">Généré le 2026-11-28T11:03:24Z · Sources : capture.pcap, auth.log · 2947 événements analysés</p>
+
+<div class="top">
+ <div><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#e8590c" stroke-width="20" stroke-dasharray="326.73 0.00" stroke-dashoffset="-0.00" transform="rotate(-90 70 70)"/><text x="70" y="72" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2a41">2</text><text x="70" y="92" text-anchor="middle" font-size="12" fill="#667">alertes</text></svg></div>
+ <div>
+  
+  <span class="card"><b>0</b>critique</span>
+  
+  <span class="card"><b>2</b>haute</span>
+  
+  <span class="card"><b>0</b>moyenne</span>
+  
+  <span class="card"><b>0</b>faible</span>
+  
+  <span class="card"><b>5</b>IOC</span>
+  <span class="card"><b>2</b>incident(s)</span>
+ </div>
+</div>
+
+
+<h2>Incidents corrélés <span class="tag">(regroupement par hôte le long de la kill chain)</span></h2>
+
+<div class="incident haute">
+ <div><span class="sev haute">haute</span>
+  <b>INC-192.168.10.139</b> — <code>192.168.10.139</code>
+  <span class="tag">· 1 alerte(s) · 286s · 2026-11-15T22:53:04Z</span>
+  
+ </div>
+ <div class="chain">
+  <span class="phase">Commande &amp; Contrôle</span>
+ </div>
+ <p class="story">L&#39;hôte 192.168.10.139 : Commande &amp; Contrôle (1 alerte(s)).</p>
+ <div class="tag">Techniques : <code>T1568.002</code> · Règles : DNS-ML-001</div>
+</div>
+
+<div class="incident haute">
+ <div><span class="sev haute">haute</span>
+  <b>INC-192.168.10.141</b> — <code>192.168.10.141</code>
+  <span class="tag">· 1 alerte(s) · 183s · 2026-11-15T22:54:39Z</span>
+  
+ </div>
+ <div class="chain">
+  <span class="phase">Commande &amp; Contrôle</span>
+ </div>
+ <p class="story">L&#39;hôte 192.168.10.141 : Commande &amp; Contrôle (1 alerte(s)).</p>
+ <div class="tag">Techniques : <code>T1568.002</code> · Règles : DNS-ML-001</div>
+</div>
+
+
+
+<h2>Chronologie des alertes</h2>
+<table>
+<tr><th>Début (UTC)</th><th>Fin</th><th>Règle</th><th>Sévérité</th><th>Source</th><th>ATT&amp;CK</th><th>Mesure</th></tr>
+
+<tr>
+ <td>2026-11-15T22:53:04Z</td><td>2026-11-15T22:57:51Z</td>
+ <td>DNS-ML-001 - Anomalies DNS (apprentissage automatique)</td>
+ <td><span class="sev haute">haute</span></td>
+ <td><code>192.168.10.139</code></td><td>T1568.002</td>
+ <td>domaines_anomalies = 4 (seuil 2 / 300s)</td>
+</tr>
+
+<tr>
+ <td>2026-11-15T22:54:39Z</td><td>2026-11-15T22:57:42Z</td>
+ <td>DNS-ML-001 - Anomalies DNS (apprentissage automatique)</td>
+ <td><span class="sev haute">haute</span></td>
+ <td><code>192.168.10.141</code></td><td>T1568.002</td>
+ <td>domaines_anomalies = 2 (seuil 2 / 300s)</td>
+</tr>
+
+</table>
+
+<h2>Détail et preuves</h2>
+
+<h3>DNS-ML-001-192.168.10.139-1794783184 <span class="sev haute">haute</span></h3>
+<p>Kill Chain : Command and Control · 1534 événements.
+<br><span class="note">Domaines signalés par anomalie statistique (méthode : isolation_forest), sans seuil d&#39;entropie fixé à l&#39;avance.</span></p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:53:04Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis.localdomain</td></tr>
+
+<tr><td>2026-11-15T22:53:04Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis.localdomain</td></tr>
+
+<tr><td>2026-11-15T22:53:06Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:06Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:06Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:06Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:07Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:07Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:07Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+<tr><td>2026-11-15T22:53:07Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.1:53</td><td>redis</td></tr>
+
+</table>
+<p>… 1524 événements supplémentaires dans le JSON.</p>
+
+<h3>DNS-ML-001-192.168.10.141-1794783279 <span class="sev haute">haute</span></h3>
+<p>Kill Chain : Command and Control · 18 événements.
+<br><span class="note">Domaines signalés par anomalie statistique (méthode : isolation_forest), sans seuil d&#39;entropie fixé à l&#39;avance.</span></p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:54:39Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>ok68ajfw9xoishcdqgpl7a.com</td></tr>
+
+<tr><td>2026-11-15T22:56:10Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:10Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:25Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:25Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:41Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:41Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:46Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:56Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+<tr><td>2026-11-15T22:56:56Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.1:53</td><td>ntp.ubuntu.com</td></tr>
+
+</table>
+<p>… 8 événements supplémentaires dans le JSON.</p>
+
+
+<h2>Enrichissement des IOC</h2>
+<table>
+<tr><th>IOC</th><th>Type</th><th>Verdict</th><th>Malveillant</th><th>Suspect</th><th>Statut / source</th></tr>
+
+<tr><td><code>redis.localdomain</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>redis</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>141.10.168.192.in-addr.arpa</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>ok68ajfw9xoishcdqgpl7a.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>ntp.ubuntu.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+</table>
+
+<h2>Correspondance MITRE ATT&amp;CK</h2>
+<table>
+<tr><th>Technique</th><th>Nom</th><th>Tactique</th><th>Règles</th></tr>
+
+<tr><td><a href="https://attack.mitre.org/techniques/T1568/002/">T1568.002</a></td><td>Dynamic Resolution: Domain Generation Algorithms</td><td>Command and Control</td><td>DNS-ML-001</td></tr>
+
+</table>
+</body>
+</html>

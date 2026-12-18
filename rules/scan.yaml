@@ -1,0 +1,9 @@
+- id: SC-001
+  titre: Scan de ports TCP
+  detecteur: scan
+  source: pcap
+  condition: ports_distincts >= 15
+  fenetre: 10s
+  severite: moyenne
+  attack: T1046
+  killchain: Reconnaissance

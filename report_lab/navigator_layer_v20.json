@@ -1,0 +1,70 @@
+{
+  "name": "PyHunter — techniques détectées",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques MITRE ATT&CK détectées par PyHunter (généré automatiquement).",
+  "sorting": 0,
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1110",
+      "enabled": true,
+      "color": "#c92a2a",
+      "score": 100,
+      "comment": "BF-001 — Brute Force (sévérité : critique)"
+    },
+    {
+      "techniqueID": "T1046",
+      "enabled": true,
+      "color": "#f5a623",
+      "score": 50,
+      "comment": "SC-001 — Network Service Discovery (sévérité : moyenne)"
+    },
+    {
+      "techniqueID": "T1568.002",
+      "enabled": true,
+      "color": "#e8590c",
+      "score": 75,
+      "comment": "DNS-001 — Dynamic Resolution: Domain Generation Algorithms (sévérité : haute)"
+    },
+    {
+      "techniqueID": "T1568",
+      "enabled": true,
+      "color": "#e8590c",
+      "score": 75,
+      "comment": "DNS-001 — Dynamic Resolution (parent de T1568.002)",
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffe0e0",
+      "#c92a2a"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Détecté par PyHunter",
+      "color": "#c92a2a"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "outil",
+      "value": "PyHunter"
+    },
+    {
+      "name": "alertes",
+      "value": "5"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

@@ -1,0 +1,86 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction et objectif}{4}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Mise en place du laboratoire}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Architecture du laboratoire}{4}{subsection.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Architecture du laboratoire : Kali (attaquant), Ubuntu Server (victime) et poste d'analyse Windows\relax }}{4}{figure.caption.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Topologie du réseau}{5}{subsection.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Test de connectivité sur le réseau isolé entre Kali (attaquant) et la victime (\texttt  {ping})\relax }}{5}{figure.caption.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Étape 1 — Identification des interfaces réseau de la victime}{5}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Identification des interfaces réseau sur la VM victime (\texttt  {ip a})\relax }}{5}{figure.caption.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Étape 2 — Création du compte cible}{5}{subsection.2.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Création de l'utilisateur \texttt  {labuser} (\texttt  {sudo adduser labuser})\relax }}{6}{figure.caption.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Étape 3 — Préparation de la liste de mots de passe}{6}{subsection.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Génération de la liste de mots de passe (\texttt  {pass.txt})\relax }}{6}{figure.caption.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Exécution du scénario d'attaque}{7}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Capture du trafic réseau}{7}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Démarrage de la capture réseau sur l'interface isolée \texttt  {ens34}\relax }}{7}{figure.caption.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Phase 1 — Reconnaissance (scan de ports)}{7}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Résultat du scan \texttt  {nmap} : seul le port 22/SSH est ouvert sur la victime\relax }}{7}{figure.caption.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Phase 2 — Exploitation (force brute SSH)}{7}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Seconde campagne \texttt  {hydra} — mot de passe trouvé : \texttt  {labuser / khouloud}\relax }}{8}{figure.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Phase 3 — Commande et contrôle (requêtes DNS à forte entropie)}{8}{subsection.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Génération des requêtes DNS à forte entropie (simulation d'un DGA)\relax }}{8}{figure.caption.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Récupération des preuves}{8}{subsection.3.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Copie et attribution des droits sur les fichiers de preuve\relax }}{9}{figure.caption.10}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Diagnostic des permissions du dossier personnel de \texttt  {labuser}\relax }}{9}{figure.caption.11}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Transfert des preuves (\texttt  {capture.pcap}, \texttt  {auth.log}) vers le poste d'analyse via \texttt  {scp}\relax }}{9}{figure.caption.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Extrait brut du journal \texttt  {auth.log} (104 lignes \texttt  {Failed password})\relax }}{9}{figure.caption.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Fonctionnement de PyHunter}{9}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Pipeline de traitement}{9}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Règles de détection}{10}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Interface en ligne de commande}{10}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Sortie de la commande \texttt  {analyze} : tableau des alertes coloré par sévérité (\texttt  {rich})\relax }}{10}{figure.caption.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Validation du code}{11}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Résultats de l'analyse}{11}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Vue d'ensemble}{11}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Tableau de bord et chronologie des cinq alertes générées\relax }}{11}{figure.caption.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Détail des alertes et des preuves}{12}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Détail de l'alerte BF-001 critique — compromission confirmée du compte \texttt  {labuser}\relax }}{12}{figure.caption.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Détail de l'alerte SC-001 — scan de 1000 ports en 3 secondes\relax }}{12}{figure.caption.17}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Détail de l'alerte BF-001 haute — tentative sans connexion réussie\relax }}{13}{figure.caption.18}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Détail de l'alerte DNS-001 — vue depuis l'adresse 192.168.10.141\relax }}{13}{figure.caption.19}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Détail de l'alerte DNS-001 — vue depuis l'adresse 192.168.10.139 (poste attaquant)\relax }}{14}{figure.caption.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Enrichissement des IOC et correspondance MITRE ATT\&CK}{14}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Tableau d'enrichissement des IOC et correspondance avec les techniques MITRE ATT\&CK\relax }}{14}{figure.caption.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Corrélation des alertes en incidents}{15}{section.6}\protected@file@percent }
+\newlabel{sec:incidents}{{6}{15}{Corrélation des alertes en incidents}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces Tableau de bord du rapport HTML : donut des sévérités et corrélation des alertes en incidents — l'hôte 192.168.10.139 est signalé « kill chain complète »\relax }}{15}{figure.caption.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Export MITRE ATT\&CK Navigator}{15}{section.7}\protected@file@percent }
+\newlabel{sec:navigator}{{7}{15}{Export MITRE ATT\&CK Navigator}{section.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {23}{\ignorespaces Techniques détectées exportées vers le MITRE ATT\&CK Navigator, colorées par sévérité\relax }}{16}{figure.caption.23}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {24}{\ignorespaces Le calque exporté par PyHunter, chargé dans l'outil officiel \emph  {MITRE ATT\&CK Navigator} (onglet « PyHunter --- techniques détectées »)\relax }}{16}{figure.caption.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Détection complémentaire par apprentissage automatique}{17}{section.8}\protected@file@percent }
+\newlabel{sec:ml}{{8}{17}{Détection complémentaire par apprentissage automatique}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Principe et caractéristiques}{17}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Résultat sur les données du laboratoire}{17}{subsection.8.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {25}{\ignorespaces Rapport PyHunter avec le détecteur DNS-ML-001 (Isolation Forest) : le domaine DGA \texttt  {ok68ajfw9xoishcdqgpl7a.com} est isolé comme anomalie\relax }}{18}{figure.caption.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Intégration SOAR}{18}{section.9}\protected@file@percent }
+\newlabel{sec:soar}{{9}{18}{Intégration SOAR}{section.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Fonctionnement}{19}{subsection.9.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {26}{\ignorespaces Transmission des alertes au webhook SOAR : confirmation \texttt  {5 alerte(s) envoyée(s)}\relax }}{19}{figure.caption.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Validation}{19}{subsection.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Démonstration avec un SOAR réel (Shuffle Cloud)}{19}{subsection.9.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {27}{\ignorespaces PyHunter envoie ses cinq alertes vers le webhook du SOAR Shuffle (URL \texttt  {shuffler.io})\relax }}{20}{figure.caption.27}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {28}{\ignorespaces Le SOAR Shuffle a bien reçu la charge utile de PyHunter : \texttt  {source : PyHunter}, 5 alertes, répartition par sévérité (1 critique, 1 moyenne, 3 hautes)\relax }}{20}{figure.caption.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {10}Lien avec la Kill Chain et NIST SP 800-61r2}{20}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {11}Leçons apprises et limites identifiées}{21}{section.11}\protected@file@percent }
+\newlabel{sec:lecons}{{11}{21}{Leçons apprises et limites identifiées}{section.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {12}Conclusion}{21}{section.12}\protected@file@percent }
+\gdef \@abspage@last{21}

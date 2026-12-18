@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+%  PyHunter — Rapport de projet CyberOps (ING-5-SSIR-S9-P3)
+%  Réalisé par : Khouloud Boumaiza
+%  Version mise à jour : ML (Isolation Forest), intégration SOAR, CLI rich
+% ------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- couleurs ----------
+\definecolor{phblue}{HTML}{1F4E79}
+\definecolor{phgrey}{HTML}{5B6670}
+\definecolor{phcrit}{HTML}{C21807}
+\definecolor{phhaute}{HTML}{D75F00}
+\definecolor{phmoy}{HTML}{B8860B}
+\definecolor{codebg}{HTML}{F4F5F7}
+\definecolor{codeframe}{HTML}{D0D4D9}
+\definecolor{termbg}{HTML}{0C0C10}
+
+% ---------- en-tête / pied ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{phgrey}PyHunter — Rapport de projet CyberOps — ING-5-SSIR-S9-P3}
+\fancyfoot[C]{\thepage}
+
+% ---------- titres de section ----------
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{phblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{phblue!85!black}}{\thesubsection}{0.6em}{}
+
+% ---------- listings (code / terminal) ----------
+\lstdefinestyle{shell}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{codeframe},
+  breaklines=true, columns=fullflexible,
+  xleftmargin=6pt, xrightmargin=6pt, framexleftmargin=4pt,
+  aboveskip=8pt, belowskip=8pt, showstringspaces=false,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ç}{{\c c}}1 {É}{{\'E}}1 {û}{{\^u}}1 {ô}{{\^o}}1 {â}{{\^a}}1
+}
+\lstset{style=shell}
+
+\captionsetup{font=small,labelfont={bf,color=phblue}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% ---------- encadré "note / pipeline" ----------
+\newtcolorbox{phbox}[1][]{colback=phblue!5,colframe=phblue!55,boxrule=0.6pt,
+  arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,#1}
+
+% badges de sévérité
+\newcommand{\sev}[2]{\colorbox{#1}{\textcolor{white}{\footnotesize\bfseries #2}}}
+\newcommand{\sevcrit}{\sev{phcrit}{CRITIQUE}}
+\newcommand{\sevhaute}{\sev{phhaute}{HAUTE}}
+\newcommand{\sevmoy}{\colorbox{phmoy}{\textcolor{white}{\footnotesize\bfseries MOYENNE}}}
+
+\begin{document}
+
+% ================= PAGE DE TITRE =================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.8cm}
+\includegraphics[width=4.6cm]{figures/tekup_logo.png}\\[0.5cm]
+{\color{phgrey}Module CyberOps \quad ING-5-SSIR-S9-P3}\\[2pt]
+{\color{phgrey}\small Année universitaire 2026--2027}\\[1.4cm]
+
+\rule{\linewidth}{0.4pt}\\[0.5cm]
+{\LARGE\bfseries\color{phblue} Projet 2 — PyHunter}\\[0.5cm]
+{\Large Analyse de trafic réseau et de journaux\\[4pt] avec enrichissement Threat Intelligence}\\[0.4cm]
+\rule{\linewidth}{0.4pt}\\[1.4cm]
+
+\begin{tabular}{rl}
+\textbf{Réalisé par :} & Khouloud Boumaiza\\
+ & Amemy Dhaouady\\
+\end{tabular}
+
+\vfill
+{\small\color{phgrey}Rapport de détection et de qualification d'incident — laboratoire isolé}
+\end{center}
+\newpage
+
+% ================= TABLE DES MATIÈRES =================
+\tableofcontents
+\newpage
+
+% ================= 1. INTRODUCTION =================
+\section{Introduction et objectif}
+Le projet \textbf{PyHunter} consiste à développer un outil en ligne de commande capable d'analyser
+le trafic réseau (capture PCAP) et les journaux d'authentification d'une machine compromise,
+\textbf{sans SIEM}, afin de détecter une attaque, de la qualifier (sévérité, correspondance
+MITRE ATT\&CK) et de la documenter sous forme de rapport.
+
+Conformément au cahier des charges, \textbf{aucune donnée réelle n'a été utilisée} : les traces
+analysées proviennent d'un \textbf{laboratoire isolé}, construit avec deux machines virtuelles
+(VMware) placées sur un réseau privé sans accès à Internet, reproduisant un scénario d'attaque
+réaliste (reconnaissance, force brute, exfiltration DNS).
+
+\begin{phbox}
+\textbf{Architecture du pipeline}\\[4pt]
+Ingestion $\rightarrow$ Normalisation $\rightarrow$ Détection (règles YAML \textbf{+ apprentissage
+automatique}) $\rightarrow$ \textbf{Corrélation en incidents} $\rightarrow$ Enrichissement (VirusTotal
++ cache) $\rightarrow$ Rapport (HTML/JSON \textbf{+ ATT\&CK Navigator}) $\rightarrow$ \textbf{Réponse (webhook SOAR)}
+\end{phbox}
+
+% ================= 2. LABORATOIRE =================
+\section{Mise en place du laboratoire}
+
+\subsection{Architecture du laboratoire}
+Le laboratoire repose sur trois machines reliées par un réseau isolé (\emph{host-only}, sans accès
+Internet) : une machine \textbf{Kali Linux} jouant le rôle de l'attaquant, un serveur \textbf{Ubuntu}
+jouant le rôle de la victime, et un poste \textbf{Windows} hébergeant PyHunter pour l'analyse des
+preuves collectées.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{figures/fig1.png}
+\caption{Architecture du laboratoire : Kali (attaquant), Ubuntu Server (victime) et poste d'analyse Windows}
+\end{figure}
+
+\subsection{Topologie du réseau}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Rôle} & \textbf{Machine} & \textbf{Adresse IP}\\
+\midrule
+Attaquant & Kali Linux (VMware) & 192.168.10.139\\
+Victime & Ubuntu Server (VMware) & 192.168.10.141\\
+Poste d'analyse & Windows — PyHunter & —\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Les deux machines virtuelles ont été isolées du réseau NAT (adaptateur réseau déconnecté) après
+installation des paquets nécessaires, afin que l'attaque se déroule uniquement sur le réseau interne
+\emph{host-only} \texttt{192.168.10.0/24}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_ping.png}
+\caption{Test de connectivité sur le réseau isolé entre Kali (attaquant) et la victime (\texttt{ping})}
+\end{figure}
+
+\subsection{Étape 1 — Identification des interfaces réseau de la victime}
+La commande \texttt{ip a} permet d'identifier les deux interfaces de la machine victime : \texttt{ens33}
+(réseau NAT, utilisé uniquement pour l'installation des paquets) et \texttt{ens34} (réseau isolé
+\texttt{192.168.10.0/24}, utilisé pour la capture et l'attaque).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{figures/fig2.png}
+\caption{Identification des interfaces réseau sur la VM victime (\texttt{ip a})}
+\end{figure}
+
+\subsection{Étape 2 — Création du compte cible}
+Un compte utilisateur \texttt{labuser} a été créé sur la machine victime afin de servir de cible pour
+l'attaque par force brute SSH.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{figures/fig3.png}
+\caption{Création de l'utilisateur \texttt{labuser} (\texttt{sudo adduser labuser})}
+\end{figure}
+
+\subsection{Étape 3 — Préparation de la liste de mots de passe}
+Sur la machine attaquante (Kali), une liste de 31 mots de passe a été générée : 30 mots de passe
+erronés suivis du mot de passe correct du compte \texttt{labuser}, afin de simuler une attaque par
+force brute réaliste se terminant par une compromission effective.
+
+\begin{lstlisting}
+for i in $(seq 1 30); do echo "wrong$i"; done > pass.txt
+echo "khouloud" >> pass.txt
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\linewidth]{figures/fig4.png}
+\caption{Génération de la liste de mots de passe (\texttt{pass.txt})}
+\end{figure}
+
+% ================= 3. SCÉNARIO D'ATTAQUE =================
+\section{Exécution du scénario d'attaque}
+
+\subsection{Capture du trafic réseau}
+Sur la machine victime, une capture réseau a été lancée sur l'interface isolée avant le déclenchement
+de l'attaque :
+\begin{lstlisting}
+sudo timedatectl set-timezone UTC
+sudo tcpdump -i ens34 -w ~/capture.pcap
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{figures/fig_tcpdump.png}
+\caption{Démarrage de la capture réseau sur l'interface isolée \texttt{ens34}}
+\end{figure}
+
+\subsection{Phase 1 — Reconnaissance (scan de ports)}
+Depuis Kali, un scan SYN des 1000 premiers ports de la victime a été lancé :
+\begin{lstlisting}
+sudo nmap -sS -p 1-1000 192.168.10.141
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.74\linewidth]{figures/fig_nmap.png}
+\caption{Résultat du scan \texttt{nmap} : seul le port 22/SSH est ouvert sur la victime}
+\end{figure}
+
+\subsection{Phase 2 — Exploitation (force brute SSH)}
+Deux campagnes d'attaque par force brute ont été exécutées avec \texttt{hydra} : une première tentative
+avec un mot de passe incorrect en fin de liste (échec), puis une seconde avec le mot de passe correct
+(succès).
+\begin{lstlisting}
+hydra -l labuser -P pass.txt -t 4 ssh://192.168.10.141
+\end{lstlisting}
+
+La première campagne, avec un mot de passe incorrect en fin de liste, s'est soldée par un échec
+(aucun mot de passe trouvé). La seconde exécution, après correction du mot de passe dans
+\texttt{pass.txt}, a abouti à la découverte
+du mot de passe correct :
+\begin{lstlisting}
+[22][ssh] host: 192.168.10.141  login: labuser  password: khouloud
+1 of 1 target successfully completed, 1 valid password found
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_hydra_ok.png}
+\caption{Seconde campagne \texttt{hydra} — mot de passe trouvé : \texttt{labuser / khouloud}}
+\end{figure}
+
+\subsection{Phase 3 — Commande et contrôle (requêtes DNS à forte entropie)}
+Dix requêtes DNS vers des domaines générés aléatoirement ont été émises pour simuler le comportement
+d'un \emph{Domain Generation Algorithm} (DGA), technique utilisée par certains malwares pour localiser
+leur serveur de commande et contrôle.
+\begin{lstlisting}
+for i in $(seq 1 10); do
+  d=$(tr -dc a-z0-9 </dev/urandom | head -c 22)
+  dig @192.168.10.141 $d.com +time=1 +tries=1 >/dev/null
+  sleep 5
+done
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_dnsgen.png}
+\caption{Génération des requêtes DNS à forte entropie (simulation d'un DGA)}
+\end{figure}
+
+\subsection{Récupération des preuves}
+Une fois l'attaque terminée, la capture a été arrêtée et les fichiers de preuve récupérés :
+\begin{lstlisting}
+sudo chown $USER ~/capture.pcap
+sudo cp /var/log/auth.log ~/auth.log && sudo chown $USER ~/auth.log
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{figures/fig6.png}
+\caption{Copie et attribution des droits sur les fichiers de preuve}
+\end{figure}
+
+Un ajustement des permissions a été nécessaire afin que le transfert via \texttt{scp} soit possible
+depuis le poste d'analyse Windows :
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{figures/fig7.png}
+\caption{Diagnostic des permissions du dossier personnel de \texttt{labuser}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.66\linewidth]{figures/fig_scp.png}
+\caption{Transfert des preuves (\texttt{capture.pcap}, \texttt{auth.log}) vers le poste d'analyse via \texttt{scp}}
+\end{figure}
+
+Une vérification du contenu brut du journal \texttt{auth.log} a permis de confirmer la présence des
+tentatives de connexion échouées, ainsi que le format d'horodatage utilisé (ISO 8601, propre aux
+versions récentes de \texttt{rsyslog}) :
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig8.png}
+\caption{Extrait brut du journal \texttt{auth.log} (104 lignes \texttt{Failed password})}
+\end{figure}
+
+% ================= 4. FONCTIONNEMENT =================
+\section{Fonctionnement de PyHunter}
+
+\subsection{Pipeline de traitement}
+PyHunter traite les preuves collectées en cinq étapes :
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Ingestion} : lecture du fichier \texttt{capture.pcap} (paquets TCP SYN et requêtes DNS,
+via \texttt{scapy}) et du fichier \texttt{auth.log} (lignes \texttt{Failed password} /
+\texttt{Accepted password}).
+\item \textbf{Normalisation} : conversion de tous les événements vers un schéma commun (horodatage,
+IP source/destination, port, utilisateur, domaine).
+\item \textbf{Détection} : application de règles YAML par un moteur à fenêtre glissante, regroupant
+les événements par adresse IP source, complétée par un détecteur d'anomalies par apprentissage
+automatique (section~\ref{sec:ml}).
+\item \textbf{Enrichissement} : interrogation de l'API VirusTotal pour chaque indicateur de
+compromission (IOC), avec mise en cache locale (SQLite) et prise en charge d'un mode hors ligne.
+\item \textbf{Rapport} : génération d'un rapport HTML et JSON, avec correspondance aux techniques
+MITRE ATT\&CK, et transmission optionnelle des alertes à un outil SOAR (section~\ref{sec:soar}).
+\end{enumerate}
+
+\subsection{Règles de détection}
+Les règles, écrites en YAML et \textbf{séparées du code}, sont chargées au démarrage. Modifier un
+seuil revient à modifier un fichier YAML, sans toucher au code.
+
+\begin{center}
+\small
+\begin{tabular}{llccl}
+\toprule
+\textbf{Règle} & \textbf{Condition} & \textbf{Fenêtre} & \textbf{ATT\&CK} & \textbf{Source}\\
+\midrule
+BF-001 — Force brute SSH & $\geq 10$ échecs d'auth. & 60 s & T1110 & auth.log\\
+BF-002 — Force brute RDP & $\geq 10$ échecs d'auth. & 60 s & T1110 & evtx (Windows)\\
+SC-001 — Scan de ports & $\geq 15$ ports distincts & 10 s & T1046 & pcap\\
+DNS-001 — DNS à forte entropie & $\geq 3$ domaines suspects & 300 s & T1568.002 & pcap\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La sévérité de la règle \textbf{BF-001} est élevée automatiquement à \textbf{critique} lorsqu'une
+connexion réussie, provenant de la même adresse IP, est observée dans les minutes suivant les échecs.
+La règle BF-002 (force brute RDP sur journaux Windows \texttt{.evtx}) est fournie et testée, mais
+n'est pas déclenchée dans ce laboratoire Linux/SSH.
+
+\subsection{Interface en ligne de commande}
+PyHunter s'utilise entièrement en ligne de commande. La sortie est enrichie (bibliothèque
+\texttt{rich}) : tableau d'alertes coloré par sévérité, barre de progression pendant l'enrichissement
+VirusTotal, et messages d'erreur lisibles. L'option \texttt{-{}-no-color} rétablit une sortie texte
+simple pour les journaux ou l'intégration dans un script.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{figures/fig_cli_rich.png}
+\caption{Sortie de la commande \texttt{analyze} : tableau des alertes coloré par sévérité (\texttt{rich})}
+\end{figure}
+
+\subsection{Validation du code}
+Une suite de \textbf{51 tests automatisés} (\texttt{pytest}) valide le comportement de chaque composant :
+détection positive et négative pour chaque règle, lecture des journaux dans les deux formats
+d'horodatage rencontrés, fonctionnement du cache et du mode hors ligne de l'enrichissement VirusTotal,
+détecteur d'anomalies par apprentissage automatique, \textbf{corrélation des alertes en incidents},
+\textbf{export du calque MITRE ATT\&CK Navigator}, et intégration SOAR (envoi, erreur HTTP, SOAR
+injoignable).
+
+\begin{lstlisting}
+$ python -m pytest -q
+...................................................
+51 passed in 1.7s
+\end{lstlisting}
+
+% ================= 5. RÉSULTATS =================
+\FloatBarrier
+\section{Résultats de l'analyse}
+L'exécution de PyHunter sur les fichiers \texttt{capture.pcap} et \texttt{auth.log} issus du
+laboratoire a produit le rapport suivant.
+
+\begin{lstlisting}
+python -m pyhunter analyze --pcap labdata/capture.pcap --auth labdata/auth.log \
+                           --year 2026 --out report_lab
+
+2947 evenements, 4 regles, 5 alertes
+[critique] BF-001 192.168.10.139  22:47:47 -> 22:48:56  (echecs_auth=55)
+   ! Connexion reussie depuis la meme IP apres les echecs (compte: labuser)
+[moyenne]  SC-001 192.168.10.139  22:53:21 -> 22:53:24  (ports_distincts=1000)
+[haute]    BF-001 192.168.10.139  22:53:26 -> 22:53:55  (echecs_auth=34)
+[haute]    DNS-001 192.168.10.141 22:54:24 -> 22:55:09  (domaines_suspects=8)
+[haute]    DNS-001 192.168.10.139 22:54:24 -> 22:55:09  (domaines_suspects=8)
+\end{lstlisting}
+
+\subsection{Vue d'ensemble}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig9.png}
+\caption{Tableau de bord et chronologie des cinq alertes générées}
+\end{figure}
+
+\subsection{Détail des alertes et des preuves}
+\textbf{Alerte BF-001 (\sevcrit) — Première campagne de force brute.} Cette alerte correspond à la
+première tentative de force brute SSH (55 échecs entre 22:47:47 et 22:48:56), suivie d'une connexion
+réussie sur le compte \texttt{labuser} depuis la même adresse IP attaquante. La sévérité est
+automatiquement portée à critique car la compromission du compte est confirmée.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig10.png}
+\caption{Détail de l'alerte BF-001 critique — compromission confirmée du compte \texttt{labuser}}
+\end{figure}
+
+\textbf{Alerte SC-001 (\sevmoy) — Scan de ports.} Le scan \texttt{nmap} a généré 1000 paquets SYN
+distincts en 3 secondes, dépassant très largement le seuil de 15 ports en 10 secondes défini dans la
+règle.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig11.png}
+\caption{Détail de l'alerte SC-001 — scan de 1000 ports en 3 secondes}
+\end{figure}
+
+\textbf{Alerte BF-001 (\sevhaute) — Seconde campagne de force brute.} Une seconde salve de 34 échecs
+d'authentification a été observée quelques minutes plus tard. Cette alerte correspond à la première
+exécution d'\texttt{hydra} (avant correction du mot de passe), qui ne s'est pas soldée par un succès :
+la sévérité reste donc \textbf{haute}, sans élévation à critique.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig12.png}
+\caption{Détail de l'alerte BF-001 haute — tentative sans connexion réussie}
+\end{figure}
+
+\textbf{Alertes DNS-001 (\sevhaute) — Requêtes DNS à forte entropie (double occurrence).} Huit
+domaines générés aléatoirement (entropie de Shannon supérieure à 3,7) ont été détectés. L'alerte
+apparaît deux fois, une fois pour chaque adresse IP impliquée dans l'échange DNS (\texttt{192.168.10.139}
+et \texttt{192.168.10.141}) : la capture réseau enregistre le trafic dans les deux sens, et le moteur
+de détection traite chaque IP source de paquet comme une source potentielle. Il s'agit d'une limite
+identifiée du détecteur, documentée dans les leçons apprises (section~\ref{sec:lecons}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig13.png}
+\caption{Détail de l'alerte DNS-001 — vue depuis l'adresse 192.168.10.141}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/fig14.png}
+\caption{Détail de l'alerte DNS-001 — vue depuis l'adresse 192.168.10.139 (poste attaquant)}
+\end{figure}
+
+\subsection{Enrichissement des IOC et correspondance MITRE ATT\&CK}
+L'adresse IP attaquante, étant une adresse privée, n'a pas été transmise à VirusTotal (règle de
+confidentialité des adresses internes). Les huit domaines générés aléatoirement ont été interrogés via
+l'API VirusTotal : n'ayant jamais été observés sur Internet, ils sont logiquement inconnus du service.
+Le résultat de chaque requête a été mis en cache localement.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig15.png}
+\caption{Tableau d'enrichissement des IOC et correspondance avec les techniques MITRE ATT\&CK}
+\end{figure}
+
+Les trois techniques détectées sont correctement associées à leur tactique MITRE ATT\&CK officielle :
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Technique} & \textbf{Nom} & \textbf{Tactique}\\
+\midrule
+T1110 & Brute Force & Credential Access\\
+T1046 & Network Service Discovery & Discovery\\
+T1568.002 & Dynamic Resolution: Domain Generation Algorithms & Command and Control\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ================= Correlation incidents =================
+\FloatBarrier
+\section{Corrélation des alertes en incidents}
+\label{sec:incidents}
+Une liste d'alertes isolées reste difficile à exploiter pour un analyste. PyHunter regroupe
+automatiquement les alertes par \textbf{hôte} (adresse IP source) et les ordonne le long de la
+\textbf{kill chain}, reconstruisant ainsi le déroulé de l'attaque. Lorsqu'un même hôte enchaîne au moins
+trois phases (reconnaissance, accès, commande et contrôle), l'incident est marqué
+\textbf{« kill chain complète »} : la compromission est alors jugée probable.
+
+Sur les données du laboratoire, les cinq alertes sont corrélées en \textbf{deux incidents} :
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Hôte} & \textbf{Phases (kill chain)} & \textbf{Verdict}\\
+\midrule
+192.168.10.139 & Reconnaissance $\rightarrow$ Accès $\rightarrow$ C2 & \textbf{Kill chain complète}\\
+192.168.10.141 & Commande et Contrôle & Activité C2 isolée\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+L'hôte attaquant \texttt{192.168.10.139} est ainsi identifié comme menant une \textbf{attaque complète} :
+scan de ports, puis force brute SSH réussie, puis requêtes DNS à forte entropie. Cette vue transforme des
+alertes techniques isolées en un récit d'incident directement exploitable par un analyste SOC.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{figures/fig_incidents.png}
+\caption{Tableau de bord du rapport HTML : donut des sévérités et corrélation des alertes en incidents —
+l'hôte 192.168.10.139 est signalé « kill chain complète »}
+\end{figure}
+
+% ================= Navigator =================
+\FloatBarrier
+\section{Export MITRE ATT\&CK Navigator}
+\label{sec:navigator}
+Pour s'intégrer aux outils standards d'un SOC, PyHunter exporte ses détections au format du
+\textbf{MITRE ATT\&CK Navigator} (fichier \texttt{navigator\_layer.json}). Ce calque se charge directement
+sur l'outil officiel (\url{https://mitre-attack.github.io/attack-navigator/}) et met en évidence, sur la
+matrice ATT\&CK, les techniques détectées, \textbf{colorées selon leur sévérité} maximale.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{figures/fig_navigator.png}
+\caption{Techniques détectées exportées vers le MITRE ATT\&CK Navigator, colorées par sévérité}
+\end{figure}
+
+Extrait du calque généré automatiquement :
+\begin{lstlisting}
+{
+  "name": "PyHunter - techniques détectées",
+  "domain": "enterprise-attack",
+  "techniques": [
+    { "techniqueID": "T1110",     "color": "#c92a2a", "score": 100,
+      "comment": "BF-001 - Brute Force (severite : critique)" },
+    { "techniqueID": "T1046",     "color": "#f5a623", "score": 50,
+      "comment": "SC-001 - Network Service Discovery (severite : moyenne)" },
+    { "techniqueID": "T1568.002", "color": "#e8590c", "score": 75,
+      "comment": "DNS-001 - Domain Generation Algorithms (severite : haute)" }
+  ]
+}
+\end{lstlisting}
+
+Le calque se charge \textbf{sans aucune modification} sur l'outil officiel du MITRE ATT\&CK Navigator :
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_navigator_real.png}
+\caption{Le calque exporté par PyHunter, chargé dans l'outil officiel \emph{MITRE ATT\&CK Navigator}
+(onglet « PyHunter --- techniques détectées »)}
+\end{figure}
+
+% ================= 6. ML =================
+\FloatBarrier
+\section{Détection complémentaire par apprentissage automatique}
+\label{sec:ml}
+En complément de la règle DNS-001 (seuil d'entropie \emph{fixe}), PyHunter intègre un détecteur
+d'anomalies \textbf{non supervisé} fondé sur l'algorithme \textbf{Isolation Forest} (scikit-learn),
+exposé sous forme de règle YAML \texttt{DNS-ML-001}. Plutôt que d'imposer un seuil décidé à l'avance,
+ce détecteur \emph{apprend} la distribution statistique des domaines observés dans la capture et
+signale ceux qui s'en écartent.
+
+\subsection{Principe et caractéristiques}
+Pour chaque domaine, quatre caractéristiques sont extraites : la \textbf{longueur}, l'\textbf{entropie
+de Shannon}, la \textbf{proportion de chiffres} et la \textbf{plus longue suite de consonnes}.
+L'Isolation Forest isole les points « rares » (paramètre de contamination $0{,}2$). Si
+\texttt{scikit-learn} n'est pas installé, un repli automatique par \textbf{score~$z$} sur l'entropie
+garantit que le détecteur reste fonctionnel sans dépendance obligatoire.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Paramètre (règle YAML)} & \textbf{Valeur}\\
+\midrule
+\texttt{detecteur} & \texttt{dns\_ml} (Isolation Forest)\\
+\texttt{condition} & \texttt{domaines\_anomalies >= 2}\\
+\texttt{fenetre} & 300 s\\
+\texttt{contamination} & 0,2\\
+\texttt{min\_domaines\_entrainement} & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Résultat sur les données du laboratoire}
+Exécuté sur la même capture, sans aucun seuil d'entropie fixé à l'avance, le détecteur ML signale les
+domaines générés aléatoirement (DGA) comme anomalies :
+\begin{lstlisting}
+python -m pyhunter analyze --pcap labdata/capture.pcap --auth labdata/auth.log \
+                           --year 2026 --offline --rules rules_extra --out report_ml_lab
+
+2947 evenements, 1 regle, 2 alertes
+[haute] DNS-ML-001 192.168.10.139 22:53:04 -> 22:57:51 (domaines_anomalies=4)
+[haute] DNS-ML-001 192.168.10.141 22:54:39 -> 22:57:42 (domaines_anomalies=2)
+   methode : isolation_forest (sans seuil d'entropie fixe)
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.58\linewidth]{figures/fig_ml_report.png}
+\caption{Rapport PyHunter avec le détecteur DNS-ML-001 (Isolation Forest) : le domaine DGA
+\texttt{ok68ajfw9xoishcdqgpl7a.com} est isolé comme anomalie}
+\end{figure}
+
+L'approche par apprentissage retrouve bien le domaine DGA réellement malveillant
+(\texttt{ok68ajfw9...com}) sans aucun seuil réglé manuellement. Comme toute méthode non supervisée,
+elle produit aussi quelques faux positifs (domaines internes rares tels que \texttt{redis} ou
+\texttt{ntp.ubuntu.com}) : les deux détecteurs sont donc \textbf{complémentaires}, DNS-001 offrant
+une règle déterministe et explicable, DNS-ML-001 une détection adaptative sans réglage préalable.
+
+% ================= 7. SOAR =================
+\FloatBarrier
+\section{Intégration SOAR}
+\label{sec:soar}
+PyHunter ne se limite pas à la détection : il peut transmettre automatiquement ses alertes à un outil
+d'orchestration et de réponse (\textbf{SOAR}) — tel que Shuffle ou TheHive — via un simple
+\textbf{webhook HTTP JSON}. C'est le « fil rouge » du module : PyHunter détecte et enrichit, puis
+passe le relais à un playbook de réponse, sans dépendance à un produit SOAR particulier.
+
+\subsection{Fonctionnement}
+L'option \texttt{-{}-webhook-url} active l'envoi. Après la génération du rapport, une charge utile JSON
+générique (source, résumé, liste des alertes avec IOC et correspondance ATT\&CK) est transmise par
+requête \texttt{POST}. L'envoi est \textbf{robuste} : il ne lève jamais d'exception et retourne
+toujours un statut exploitable, y compris lorsque le SOAR est injoignable (le reste de l'analyse n'est
+jamais interrompu).
+
+\begin{lstlisting}
+{
+  "source": "PyHunter",
+  "generated_at": "2026-11-15T23:26:23Z",
+  "summary": { "alerts": 5, "by_severity": {"critique":1,"moyenne":1,"haute":3}, "iocs": 9 },
+  "alerts": [
+    { "alert_id": "BF-001-192.168.10.139-...", "rule_id": "BF-001",
+      "severite": "critique", "attack": "T1110", "src_ip": "192.168.10.139",
+      "iocs": [ {"type":"ip","value":"192.168.10.139"} ],
+      "note": "Connexion reussie depuis la meme IP apres les echecs (compte: labuser)" },
+    ...
+  ]
+}
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{figures/fig_soar.png}
+\caption{Transmission des alertes au webhook SOAR : confirmation \texttt{5 alerte(s) envoyée(s)}}
+\end{figure}
+
+\subsection{Validation}
+Le module SOAR est couvert par des tests automatisés qui vérifient la forme de la charge utile, le cas
+d'un envoi réussi (HTTP 2xx), le cas d'une erreur HTTP (code 5xx) et le cas d'un SOAR injoignable
+(l'exception réseau est capturée et n'interrompt pas l'analyse).
+
+\subsection{Démonstration avec un SOAR réel (Shuffle Cloud)}
+Au-delà du serveur local de simulation, PyHunter a été connecté à un véritable SOAR du marché,
+\textbf{Shuffle} (\url{https://shuffler.io}). Il a suffi de créer un workflow avec un déclencheur
+\emph{webhook} et de pointer l'option \texttt{-{}-webhook-url} sur l'URL fournie par Shuffle,
+\textbf{sans modifier une seule ligne de code}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_soar_send_real.png}
+\caption{PyHunter envoie ses cinq alertes vers le webhook du SOAR Shuffle (URL \texttt{shuffler.io})}
+\end{figure}
+
+Côté Shuffle, le workflow se déclenche à chaque envoi et reçoit la charge utile complète produite par
+PyHunter : la source, le nombre d'alertes et la répartition par sévérité y figurent bien.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.80\linewidth]{figures/fig_soar_recv_real.png}
+\caption{Le SOAR Shuffle a bien reçu la charge utile de PyHunter : \texttt{source : PyHunter},
+5 alertes, répartition par sévérité (1 critique, 1 moyenne, 3 hautes)}
+\end{figure}
+
+Cette démonstration prouve une intégration SOAR \textbf{réelle et fonctionnelle} : la même interface
+webhook que celle du serveur de test local fonctionne telle quelle avec une plateforme SOAR de
+production, prête à déclencher un playbook de réponse (blocage d'IP, ouverture de ticket, notification).
+
+% ================= 8. KILL CHAIN / NIST =================
+\FloatBarrier
+\section{Lien avec la Kill Chain et NIST SP 800-61r2}
+Le scénario observé reproduit les trois premières phases d'une attaque type :
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Phase Kill Chain} & \textbf{Observation} & \textbf{Alerte}\\
+\midrule
+Reconnaissance & Scan de 1000 ports en 3 secondes & SC-001\\
+Exploitation & Force brute SSH, 55 puis 34 échecs & BF-001\\
+Exploitation (succès) & Connexion réussie au compte \texttt{labuser} & BF-001 critique\\
+Command \& Control & 8 requêtes DNS à forte entropie & DNS-001 / DNS-ML-001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La procédure de réponse associée suit les quatre phases du \textbf{NIST SP 800-61r2} : préparation
+(règles de détection écrites et testées en amont), détection et analyse (ce rapport), confinement /
+éradication / récupération (blocage de l'IP attaquante, verrouillage puis réinitialisation du compte
+\texttt{labuser}, durcissement de la configuration SSH), et activités post-incident (leçons apprises
+ci-dessous). L'intégration SOAR (section~\ref{sec:soar}) permet d'amorcer automatiquement la phase de
+confinement en transmettant les alertes au playbook de réponse.
+
+% ================= 9. LEÇONS =================
+\section{Leçons apprises et limites identifiées}
+\label{sec:lecons}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item Le compte \texttt{labuser} a été compromis en moins de 100 tentatives avec une liste de mots de
+passe courte : nécessité d'une politique de mot de passe forte et/ou d'une authentification par clé SSH.
+\item Aucun mécanisme de verrouillage de compte (type \texttt{fail2ban}) n'était en place pour limiter
+les tentatives de connexion successives.
+\item Le détecteur DNS ne distingue pas le rôle (émetteur/récepteur) dans l'échange, ce qui provoque
+une double alerte pour une même campagne de requêtes DGA. Une amélioration possible consisterait à ne
+retenir que l'adresse IP source réelle du paquet \texttt{DNS query}.
+\item Le détecteur par apprentissage (DNS-ML-001) retrouve le domaine DGA sans seuil fixe, mais, comme
+toute méthode non supervisée, génère quelques faux positifs sur des domaines internes rares : il
+complète la règle déterministe DNS-001 plutôt qu'il ne la remplace.
+\item Le format d'horodatage du journal \texttt{auth.log} a varié selon la configuration système
+(syslog classique ou ISO 8601 selon la version de \texttt{rsyslog}) : le lecteur de journaux a été
+conçu pour prendre en charge les deux formats.
+\end{itemize}
+
+% ================= 10. CONCLUSION =================
+\section{Conclusion}
+Le projet PyHunter a permis de mettre en œuvre une chaîne complète de détection et de qualification
+d'incident, de la capture des preuves jusqu'à la production d'un rapport exploitable par un analyste SOC
+et à la transmission des alertes à un outil de réponse. Le scénario d'attaque, exécuté dans un
+laboratoire isolé à deux machines virtuelles, a permis de valider le bon fonctionnement de l'outil sur
+des données réelles : les trois techniques d'attaque simulées (reconnaissance, force brute,
+exfiltration DNS) ont été correctement détectées, qualifiées par sévérité et associées à leur technique
+MITRE ATT\&CK.
+
+Au-delà du minimum demandé, l'outil intègre un \textbf{détecteur d'anomalies par apprentissage
+automatique} (Isolation Forest), la \textbf{corrélation des alertes en incidents} le long de la kill
+chain, un \textbf{export MITRE ATT\&CK Navigator}, une \textbf{interface en ligne de commande enrichie}
+(rich) et une \textbf{intégration SOAR} par webhook (démontrée avec le SOAR réel \emph{Shuffle}), l'ensemble étant garanti par une suite de
+\textbf{51 tests automatisés} assurant la fiabilité du code.
+
+\end{document}

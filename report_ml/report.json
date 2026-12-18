@@ -1,0 +1,110 @@
+{
+  "tool": "PyHunter",
+  "generated_at": "2026-11-17T16:25:00Z",
+  "meta": {
+    "inputs": [
+      "capture.pcap",
+      "auth.log"
+    ],
+    "events": 127,
+    "rules": [
+      "DNS-ML-001"
+    ],
+    "offline": true
+  },
+  "summary": {
+    "alerts": 1,
+    "by_severity": {
+      "haute": 1
+    },
+    "iocs": 2
+  },
+  "mitre_attack": [
+    {
+      "id": "T1568.002",
+      "name": "Dynamic Resolution: Domain Generation Algorithms",
+      "tactic": "Command and Control",
+      "url": "https://attack.mitre.org/techniques/T1568/002/",
+      "rules": [
+        "DNS-ML-001"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "DNS-ML-001-10.0.0.20-1795165220",
+      "rule_id": "DNS-ML-001",
+      "titre": "Anomalies DNS (apprentissage automatique)",
+      "severite": "haute",
+      "attack": "T1568.002",
+      "killchain": "Command and Control",
+      "src_ip": "10.0.0.20",
+      "start": 1795165220.0,
+      "end": 1795165260.0,
+      "start_iso": "2026-11-20T09:00:20Z",
+      "end_iso": "2026-11-20T09:01:00Z",
+      "metric": "domaines_anomalies",
+      "value": 2,
+      "threshold": 2.0,
+      "window_s": 300,
+      "evidence_count": 2,
+      "evidence": [
+        {
+          "ts": 1795165220.0,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "10.0.0.20",
+          "dst_ip": "8.8.8.8",
+          "dst_port": 53,
+          "domain": "google.com",
+          "time": "2026-11-20T09:00:20Z"
+        },
+        {
+          "ts": 1795165260.0,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "10.0.0.20",
+          "dst_ip": "8.8.8.8",
+          "dst_port": 53,
+          "domain": "microsoftonline.com",
+          "time": "2026-11-20T09:01:00Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "google.com"
+        },
+        {
+          "type": "domain",
+          "value": "microsoftonline.com"
+        }
+      ],
+      "note": "Domaines signalés par anomalie statistique (méthode : isolation_forest), sans seuil d'entropie fixé à l'avance."
+    }
+  ],
+  "enrichment": {
+    "domain:google.com": {
+      "ioc": "google.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:microsoftonline.com": {
+      "ioc": "microsoftonline.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    }
+  }
+}

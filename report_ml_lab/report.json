@@ -1,0 +1,411 @@
+{
+  "tool": "PyHunter",
+  "generated_at": "2026-11-28T11:03:24Z",
+  "meta": {
+    "inputs": [
+      "capture.pcap",
+      "auth.log"
+    ],
+    "events": 2947,
+    "rules": [
+      "DNS-ML-001"
+    ],
+    "offline": true
+  },
+  "summary": {
+    "alerts": 2,
+    "by_severity": {
+      "haute": 2
+    },
+    "iocs": 5,
+    "incidents": 2
+  },
+  "mitre_attack": [
+    {
+      "id": "T1568.002",
+      "name": "Dynamic Resolution: Domain Generation Algorithms",
+      "tactic": "Command and Control",
+      "url": "https://attack.mitre.org/techniques/T1568/002/",
+      "rules": [
+        "DNS-ML-001"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "INC-192.168.10.139",
+      "src_ip": "192.168.10.139",
+      "severite": "haute",
+      "alert_count": 1,
+      "first_seen": "2026-11-15T22:53:04Z",
+      "last_seen": "2026-11-15T22:57:51Z",
+      "duration_s": 286,
+      "phases": [
+        "Commande & Contrôle"
+      ],
+      "kill_chain_complete": false,
+      "techniques": [
+        "T1568.002"
+      ],
+      "rules": [
+        "DNS-ML-001"
+      ],
+      "alert_ids": [
+        "DNS-ML-001-192.168.10.139-1794783184"
+      ],
+      "resume": "L'hôte 192.168.10.139 : Commande & Contrôle (1 alerte(s))."
+    },
+    {
+      "incident_id": "INC-192.168.10.141",
+      "src_ip": "192.168.10.141",
+      "severite": "haute",
+      "alert_count": 1,
+      "first_seen": "2026-11-15T22:54:39Z",
+      "last_seen": "2026-11-15T22:57:42Z",
+      "duration_s": 183,
+      "phases": [
+        "Commande & Contrôle"
+      ],
+      "kill_chain_complete": false,
+      "techniques": [
+        "T1568.002"
+      ],
+      "rules": [
+        "DNS-ML-001"
+      ],
+      "alert_ids": [
+        "DNS-ML-001-192.168.10.141-1794783279"
+      ],
+      "resume": "L'hôte 192.168.10.141 : Commande & Contrôle (1 alerte(s))."
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "DNS-ML-001-192.168.10.139-1794783184",
+      "rule_id": "DNS-ML-001",
+      "titre": "Anomalies DNS (apprentissage automatique)",
+      "severite": "haute",
+      "attack": "T1568.002",
+      "killchain": "Command and Control",
+      "src_ip": "192.168.10.139",
+      "start": 1794783184.768179,
+      "end": 1794783471.016673,
+      "start_iso": "2026-11-15T22:53:04Z",
+      "end_iso": "2026-11-15T22:57:51Z",
+      "metric": "domaines_anomalies",
+      "value": 4,
+      "threshold": 2.0,
+      "window_s": 300,
+      "evidence_count": 1534,
+      "evidence": [
+        {
+          "ts": 1794783184.768179,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis.localdomain",
+          "time": "2026-11-15T22:53:04Z"
+        },
+        {
+          "ts": 1794783184.768281,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis.localdomain",
+          "time": "2026-11-15T22:53:04Z"
+        },
+        {
+          "ts": 1794783186.825775,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:06Z"
+        },
+        {
+          "ts": 1794783186.825881,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:06Z"
+        },
+        {
+          "ts": 1794783186.873321,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:06Z"
+        },
+        {
+          "ts": 1794783186.873397,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:06Z"
+        },
+        {
+          "ts": 1794783187.050688,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:07Z"
+        },
+        {
+          "ts": 1794783187.050688,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:07Z"
+        },
+        {
+          "ts": 1794783187.103718,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:07Z"
+        },
+        {
+          "ts": 1794783187.103718,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "redis",
+          "time": "2026-11-15T22:53:07Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "redis.localdomain"
+        },
+        {
+          "type": "domain",
+          "value": "redis"
+        },
+        {
+          "type": "domain",
+          "value": "141.10.168.192.in-addr.arpa"
+        },
+        {
+          "type": "domain",
+          "value": "ok68ajfw9xoishcdqgpl7a.com"
+        }
+      ],
+      "note": "Domaines signalés par anomalie statistique (méthode : isolation_forest), sans seuil d'entropie fixé à l'avance."
+    },
+    {
+      "alert_id": "DNS-ML-001-192.168.10.141-1794783279",
+      "rule_id": "DNS-ML-001",
+      "titre": "Anomalies DNS (apprentissage automatique)",
+      "severite": "haute",
+      "attack": "T1568.002",
+      "killchain": "Command and Control",
+      "src_ip": "192.168.10.141",
+      "start": 1794783279.71658,
+      "end": 1794783462.820977,
+      "start_iso": "2026-11-15T22:54:39Z",
+      "end_iso": "2026-11-15T22:57:42Z",
+      "metric": "domaines_anomalies",
+      "value": 2,
+      "threshold": 2.0,
+      "window_s": 300,
+      "evidence_count": 18,
+      "evidence": [
+        {
+          "ts": 1794783279.71658,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "ok68ajfw9xoishcdqgpl7a.com",
+          "time": "2026-11-15T22:54:39Z"
+        },
+        {
+          "ts": 1794783370.596308,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:10Z"
+        },
+        {
+          "ts": 1794783370.597342,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:10Z"
+        },
+        {
+          "ts": 1794783385.612778,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:25Z"
+        },
+        {
+          "ts": 1794783385.613021,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:25Z"
+        },
+        {
+          "ts": 1794783401.071282,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:41Z"
+        },
+        {
+          "ts": 1794783401.071967,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:41Z"
+        },
+        {
+          "ts": 1794783406.07311,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:46Z"
+        },
+        {
+          "ts": 1794783416.321823,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:56Z"
+        },
+        {
+          "ts": 1794783416.322679,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.1",
+          "dst_port": 53,
+          "domain": "ntp.ubuntu.com",
+          "time": "2026-11-15T22:56:56Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "ok68ajfw9xoishcdqgpl7a.com"
+        },
+        {
+          "type": "domain",
+          "value": "ntp.ubuntu.com"
+        }
+      ],
+      "note": "Domaines signalés par anomalie statistique (méthode : isolation_forest), sans seuil d'entropie fixé à l'avance."
+    }
+  ],
+  "enrichment": {
+    "domain:redis.localdomain": {
+      "ioc": "redis.localdomain",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:redis": {
+      "ioc": "redis",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:141.10.168.192.in-addr.arpa": {
+      "ioc": "141.10.168.192.in-addr.arpa",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:ok68ajfw9xoishcdqgpl7a.com": {
+      "ioc": "ok68ajfw9xoishcdqgpl7a.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:ntp.ubuntu.com": {
+      "ioc": "ntp.ubuntu.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    }
+  }
+}

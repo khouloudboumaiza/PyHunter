@@ -1,0 +1,11 @@
+- id: DNS-001
+  titre: Requêtes DNS à forte entropie (DGA / tunnel)
+  detecteur: dns
+  source: pcap
+  condition: domaines_suspects >= 3
+  fenetre: 300s
+  entropie_min: 3.7
+  longueur_min: 16
+  severite: haute
+  attack: T1568.002
+  killchain: Command and Control

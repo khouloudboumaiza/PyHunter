@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>PyHunter - Rapport d'analyse</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:1000px;color:#1b2a41;padding:0 1rem}
+ h1{margin-bottom:0} .sub{color:#667;margin-top:.2rem}
+ table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #d5dbe3;padding:.45rem .6rem;text-align:left;font-size:.9rem;vertical-align:top}
+ th{background:#eef2f7}
+ .sev{padding:.1rem .5rem;border-radius:4px;color:#fff;font-weight:600}
+ .faible{background:#4caf50}.moyenne{background:#f5a623}.haute{background:#e8590c}.critique{background:#c92a2a}
+ .card{display:inline-block;border:1px solid #d5dbe3;border-radius:8px;padding:.6rem 1.2rem;margin-right:.8rem;text-align:center}
+ .card b{display:block;font-size:1.6rem} code{background:#eef2f7;padding:0 .25rem;border-radius:3px}
+ .note{color:#c92a2a;font-weight:600}
+</style>
+</head>
+<body>
+<h1>PyHunter - Rapport d'analyse</h1>
+<p class="sub">Généré le 2026-11-17T16:25:00Z · Sources : capture.pcap, auth.log · 127 événements analysés</p>
+
+<div>
+ <span class="card"><b>1</b>alertes</span>
+ 
+ <span class="card"><b>0</b>critique</span>
+ 
+ <span class="card"><b>1</b>haute</span>
+ 
+ <span class="card"><b>0</b>moyenne</span>
+ 
+ <span class="card"><b>0</b>faible</span>
+ 
+ <span class="card"><b>2</b>IOC</span>
+</div>
+
+<h2>Chronologie des alertes</h2>
+<table>
+<tr><th>Début (UTC)</th><th>Fin</th><th>Règle</th><th>Sévérité</th><th>Source</th><th>ATT&amp;CK</th><th>Mesure</th></tr>
+
+<tr>
+ <td>2026-11-20T09:00:20Z</td><td>2026-11-20T09:01:00Z</td>
+ <td>DNS-ML-001 - Anomalies DNS (apprentissage automatique)</td>
+ <td><span class="sev haute">haute</span></td>
+ <td><code>10.0.0.20</code></td><td>T1568.002</td>
+ <td>domaines_anomalies = 2 (seuil 2 / 300s)</td>
+</tr>
+
+</table>
+
+<h2>Détail et preuves</h2>
+
+<h3>DNS-ML-001-10.0.0.20-1795165220 <span class="sev haute">haute</span></h3>
+<p>Kill Chain : Command and Control · 2 événements.
+<br><span class="note">Domaines signalés par anomalie statistique (méthode : isolation_forest), sans seuil d&#39;entropie fixé à l&#39;avance.</span></p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-20T09:00:20Z</td><td>dns_query</td><td>10.0.0.20</td><td>8.8.8.8:53</td><td>google.com</td></tr>
+
+<tr><td>2026-11-20T09:01:00Z</td><td>dns_query</td><td>10.0.0.20</td><td>8.8.8.8:53</td><td>microsoftonline.com</td></tr>
+
+</table>
+
+
+
+<h2>Enrichissement des IOC</h2>
+<table>
+<tr><th>IOC</th><th>Type</th><th>Verdict</th><th>Malveillant</th><th>Suspect</th><th>Statut / source</th></tr>
+
+<tr><td><code>google.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>microsoftonline.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+</table>
+
+<h2>Correspondance MITRE ATT&amp;CK</h2>
+<table>
+<tr><th>Technique</th><th>Nom</th><th>Tactique</th><th>Règles</th></tr>
+
+<tr><td><a href="https://attack.mitre.org/techniques/T1568/002/">T1568.002</a></td><td>Dynamic Resolution: Domain Generation Algorithms</td><td>Command and Control</td><td>DNS-ML-001</td></tr>
+
+</table>
+</body>
+</html>

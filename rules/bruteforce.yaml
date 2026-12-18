@@ -1,0 +1,21 @@
+- id: BF-001
+  titre: Brute force SSH
+  detecteur: bruteforce
+  source: auth.log
+  service: ssh
+  condition: echecs_auth >= 10
+  fenetre: 60s
+  severite: haute
+  attack: T1110
+  killchain: Exploitation (accès aux identifiants)
+
+- id: BF-002
+  titre: Brute force RDP
+  detecteur: bruteforce
+  source: evtx
+  service: rdp
+  condition: echecs_auth >= 10
+  fenetre: 60s
+  severite: haute
+  attack: T1110
+  killchain: Exploitation (accès aux identifiants)

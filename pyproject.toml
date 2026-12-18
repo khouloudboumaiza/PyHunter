@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyhunter"
+version = "1.0.0"
+description = "Analyse de PCAP et de journaux avec enrichissement Threat Intelligence"
+requires-python = ">=3.10"
+dependencies = ["scapy>=2.5", "PyYAML>=6.0", "requests>=2.31", "Jinja2>=3.1", "python-evtx>=0.7.4"]
+
+[project.scripts]
+pyhunter = "pyhunter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pyhunter*"]
+
+[tool.setuptools.package-data]
+"pyhunter.report" = ["templates/*.j2"]

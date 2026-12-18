@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>PyHunter - Rapport d'analyse</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:1000px;color:#1b2a41;padding:0 1rem}
+ h1{margin-bottom:0} .sub{color:#667;margin-top:.2rem}
+ table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #d5dbe3;padding:.45rem .6rem;text-align:left;font-size:.9rem;vertical-align:top}
+ th{background:#eef2f7}
+ .sev{padding:.1rem .5rem;border-radius:4px;color:#fff;font-weight:600}
+ .faible{background:#4caf50}.moyenne{background:#f5a623}.haute{background:#e8590c}.critique{background:#c92a2a}
+ .card{display:inline-block;border:1px solid #d5dbe3;border-radius:8px;padding:.6rem 1.2rem;margin:.3rem .8rem .3rem 0;text-align:center}
+ .card b{display:block;font-size:1.6rem} code{background:#eef2f7;padding:0 .25rem;border-radius:3px}
+ .note{color:#c92a2a;font-weight:600}
+ .top{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+ .incident{border:1px solid #d5dbe3;border-left:5px solid #c92a2a;border-radius:8px;padding:.7rem 1rem;margin:.7rem 0;background:#fafbfc}
+ .incident.haute{border-left-color:#e8590c}.incident.moyenne{border-left-color:#f5a623}.incident.faible{border-left-color:#4caf50}
+ .chain{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+ .phase{background:#1b2a41;color:#fff;padding:.22rem .7rem;border-radius:16px;font-size:.82rem;font-weight:600}
+ .arrow{color:#8a93a0;font-weight:700}
+ .story{margin:.35rem 0;color:#333} .tag{color:#667;font-size:.85rem}
+ .complete{background:#c92a2a;color:#fff;border-radius:10px;padding:.05rem .5rem;font-size:.72rem;font-weight:700;margin-left:.4rem}
+</style>
+</head>
+<body>
+<h1>PyHunter - Rapport d'analyse</h1>
+<p class="sub">Généré le 2026-11-29T17:35:12Z · Sources : capture.pcap, auth.log · 2947 événements analysés</p>
+
+<div class="top">
+ <div><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#c92a2a" stroke-width="20" stroke-dasharray="65.35 261.38" stroke-dashoffset="-0.00" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#e8590c" stroke-width="20" stroke-dasharray="196.04 130.69" stroke-dashoffset="-65.35" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#f5a623" stroke-width="20" stroke-dasharray="65.35 261.38" stroke-dashoffset="-261.38" transform="rotate(-90 70 70)"/><text x="70" y="72" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2a41">5</text><text x="70" y="92" text-anchor="middle" font-size="12" fill="#667">alertes</text></svg></div>
+ <div>
+  
+  <span class="card"><b>1</b>critique</span>
+  
+  <span class="card"><b>3</b>haute</span>
+  
+  <span class="card"><b>1</b>moyenne</span>
+  
+  <span class="card"><b>0</b>faible</span>
+  
+  <span class="card"><b>9</b>IOC</span>
+  <span class="card"><b>2</b>incident(s)</span>
+ </div>
+</div>
+
+
+<h2>Incidents corrélés <span class="tag">(regroupement par hôte le long de la kill chain)</span></h2>
+
+<div class="incident critique">
+ <div><span class="sev critique">critique</span>
+  <b>INC-192.168.10.139</b> — <code>192.168.10.139</code>
+  <span class="tag">· 4 alerte(s) · 442s · 2026-11-15T22:47:47Z</span>
+  <span class="complete">KILL CHAIN COMPLÈTE</span>
+ </div>
+ <div class="chain">
+  <span class="phase">Reconnaissance</span><span class="arrow">&rarr;</span><span class="phase">Exploitation / accès</span><span class="arrow">&rarr;</span><span class="phase">Commande &amp; Contrôle</span>
+ </div>
+ <p class="story">L&#39;hôte 192.168.10.139 présente une chaîne d&#39;attaque complète : Reconnaissance → Exploitation / accès → Commande &amp; Contrôle. Compromission probable.</p>
+ <div class="tag">Techniques : <code>T1110</code> <code>T1046</code> <code>T1568.002</code> · Règles : BF-001, SC-001, DNS-001</div>
+</div>
+
+<div class="incident haute">
+ <div><span class="sev haute">haute</span>
+  <b>INC-192.168.10.141</b> — <code>192.168.10.141</code>
+  <span class="tag">· 1 alerte(s) · 45s · 2026-11-15T22:54:24Z</span>
+  
+ </div>
+ <div class="chain">
+  <span class="phase">Commande &amp; Contrôle</span>
+ </div>
+ <p class="story">L&#39;hôte 192.168.10.141 : Commande &amp; Contrôle (1 alerte(s)).</p>
+ <div class="tag">Techniques : <code>T1568.002</code> · Règles : DNS-001</div>
+</div>
+
+
+
+<h2>Chronologie des alertes</h2>
+<table>
+<tr><th>Début (UTC)</th><th>Fin</th><th>Règle</th><th>Sévérité</th><th>Source</th><th>ATT&amp;CK</th><th>Mesure</th></tr>
+
+<tr>
+ <td>2026-11-15T22:47:47Z</td><td>2026-11-15T22:48:56Z</td>
+ <td>BF-001 - Brute force SSH</td>
+ <td><span class="sev critique">critique</span></td>
+ <td><code>192.168.10.139</code></td><td>T1110</td>
+ <td>echecs_auth = 55 (seuil 10 / 60s)</td>
+</tr>
+
+<tr>
+ <td>2026-11-15T22:53:21Z</td><td>2026-11-15T22:53:24Z</td>
+ <td>SC-001 - Scan de ports TCP</td>
+ <td><span class="sev moyenne">moyenne</span></td>
+ <td><code>192.168.10.139</code></td><td>T1046</td>
+ <td>ports_distincts = 1000 (seuil 15 / 10s)</td>
+</tr>
+
+<tr>
+ <td>2026-11-15T22:53:26Z</td><td>2026-11-15T22:53:55Z</td>
+ <td>BF-001 - Brute force SSH</td>
+ <td><span class="sev haute">haute</span></td>
+ <td><code>192.168.10.139</code></td><td>T1110</td>
+ <td>echecs_auth = 34 (seuil 10 / 60s)</td>
+</tr>
+
+<tr>
+ <td>2026-11-15T22:54:24Z</td><td>2026-11-15T22:55:09Z</td>
+ <td>DNS-001 - Requêtes DNS à forte entropie (DGA / tunnel)</td>
+ <td><span class="sev haute">haute</span></td>
+ <td><code>192.168.10.141</code></td><td>T1568.002</td>
+ <td>domaines_suspects = 8 (seuil 3 / 300s)</td>
+</tr>
+
+<tr>
+ <td>2026-11-15T22:54:24Z</td><td>2026-11-15T22:55:09Z</td>
+ <td>DNS-001 - Requêtes DNS à forte entropie (DGA / tunnel)</td>
+ <td><span class="sev haute">haute</span></td>
+ <td><code>192.168.10.139</code></td><td>T1568.002</td>
+ <td>domaines_suspects = 8 (seuil 3 / 300s)</td>
+</tr>
+
+</table>
+
+<h2>Détail et preuves</h2>
+
+<h3>BF-001-192.168.10.139-1794782867 <span class="sev critique">critique</span></h3>
+<p>Kill Chain : Exploitation (accès aux identifiants) · 70 événements.
+<br><span class="note">Connexion réussie depuis la même IP après les échecs (compromission possible, compte : labuser)</span></p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:47:47Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:47Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:47Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:47Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:49Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:49Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:49Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:49Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:51Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:47:51Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+</table>
+<p>… 60 événements supplémentaires dans le JSON.</p>
+
+<h3>SC-001-192.168.10.139-1794783201 <span class="sev moyenne">moyenne</span></h3>
+<p>Kill Chain : Reconnaissance · 1005 événements.
+</p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:445</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:587</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:23</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:443</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:993</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:25</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:199</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:21</td><td></td></tr>
+
+<tr><td>2026-11-15T22:53:21Z</td><td>tcp_syn</td><td>192.168.10.139</td><td>192.168.10.141:554</td><td></td></tr>
+
+</table>
+<p>… 995 événements supplémentaires dans le JSON.</p>
+
+<h3>BF-001-192.168.10.139-1794783206 <span class="sev haute">haute</span></h3>
+<p>Kill Chain : Exploitation (accès aux identifiants) · 34 événements.
+</p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:53:26Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:26Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:26Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:26Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:29Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:29Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:29Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:29Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:33Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+<tr><td>2026-11-15T22:53:33Z</td><td>auth_failure</td><td>192.168.10.139</td><td>:22</td><td>labuser</td></tr>
+
+</table>
+<p>… 24 événements supplémentaires dans le JSON.</p>
+
+<h3>DNS-001-192.168.10.141-1794783264 <span class="sev haute">haute</span></h3>
+<p>Kill Chain : Command and Control · 8 événements.
+</p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:54:24Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>wwaozs078k9ag6xvwen00s.com</td></tr>
+
+<tr><td>2026-11-15T22:54:29Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>jglx1a22ttutxooynhgx0s.com</td></tr>
+
+<tr><td>2026-11-15T22:54:34Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>uqn3vof04hb5aun5j990yq.com</td></tr>
+
+<tr><td>2026-11-15T22:54:39Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>ok68ajfw9xoishcdqgpl7a.com</td></tr>
+
+<tr><td>2026-11-15T22:54:49Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>l5dxz3hz26gov2d50seo06.com</td></tr>
+
+<tr><td>2026-11-15T22:54:59Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>3ehpwq3hzy90km5ikd2z4i.com</td></tr>
+
+<tr><td>2026-11-15T22:55:04Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>y6x76pla65214s6arhve2z.com</td></tr>
+
+<tr><td>2026-11-15T22:55:09Z</td><td>dns_query</td><td>192.168.10.141</td><td>192.168.10.139:53</td><td>d2ugrvkgv06oatjop61jqq.com</td></tr>
+
+</table>
+
+
+<h3>DNS-001-192.168.10.139-1794783264 <span class="sev haute">haute</span></h3>
+<p>Kill Chain : Command and Control · 8 événements.
+</p>
+<table>
+<tr><th>Heure</th><th>Type</th><th>Source IP</th><th>Cible</th><th>Détail</th></tr>
+
+<tr><td>2026-11-15T22:54:24Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>wwaozs078k9ag6xvwen00s.com</td></tr>
+
+<tr><td>2026-11-15T22:54:29Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>jglx1a22ttutxooynhgx0s.com</td></tr>
+
+<tr><td>2026-11-15T22:54:34Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>uqn3vof04hb5aun5j990yq.com</td></tr>
+
+<tr><td>2026-11-15T22:54:39Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>ok68ajfw9xoishcdqgpl7a.com</td></tr>
+
+<tr><td>2026-11-15T22:54:49Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>l5dxz3hz26gov2d50seo06.com</td></tr>
+
+<tr><td>2026-11-15T22:54:59Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>3ehpwq3hzy90km5ikd2z4i.com</td></tr>
+
+<tr><td>2026-11-15T22:55:04Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>y6x76pla65214s6arhve2z.com</td></tr>
+
+<tr><td>2026-11-15T22:55:09Z</td><td>dns_query</td><td>192.168.10.139</td><td>192.168.10.141:53</td><td>d2ugrvkgv06oatjop61jqq.com</td></tr>
+
+</table>
+
+
+
+<h2>Enrichissement des IOC</h2>
+<table>
+<tr><th>IOC</th><th>Type</th><th>Verdict</th><th>Malveillant</th><th>Suspect</th><th>Statut / source</th></tr>
+
+<tr><td><code>192.168.10.139</code></td><td>ip</td><td>adresse interne (non interrogée)</td><td>0</td><td>0</td><td>private / none</td></tr>
+
+<tr><td><code>wwaozs078k9ag6xvwen00s.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>jglx1a22ttutxooynhgx0s.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>uqn3vof04hb5aun5j990yq.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>ok68ajfw9xoishcdqgpl7a.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>l5dxz3hz26gov2d50seo06.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>3ehpwq3hzy90km5ikd2z4i.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>y6x76pla65214s6arhve2z.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+<tr><td><code>d2ugrvkgv06oatjop61jqq.com</code></td><td>domain</td><td>absent du cache (mode hors ligne)</td><td>0</td><td>0</td><td>offline_miss / none</td></tr>
+
+</table>
+
+<h2>Correspondance MITRE ATT&amp;CK</h2>
+<table>
+<tr><th>Technique</th><th>Nom</th><th>Tactique</th><th>Règles</th></tr>
+
+<tr><td><a href="https://attack.mitre.org/techniques/T1110/">T1110</a></td><td>Brute Force</td><td>Credential Access</td><td>BF-001</td></tr>
+
+<tr><td><a href="https://attack.mitre.org/techniques/T1046/">T1046</a></td><td>Network Service Discovery</td><td>Discovery</td><td>SC-001</td></tr>
+
+<tr><td><a href="https://attack.mitre.org/techniques/T1568/002/">T1568.002</a></td><td>Dynamic Resolution: Domain Generation Algorithms</td><td>Command and Control</td><td>DNS-001</td></tr>
+
+</table>
+</body>
+</html>

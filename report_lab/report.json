@@ -1,0 +1,838 @@
+{
+  "tool": "PyHunter",
+  "generated_at": "2026-11-29T17:35:12Z",
+  "meta": {
+    "inputs": [
+      "capture.pcap",
+      "auth.log"
+    ],
+    "events": 2947,
+    "rules": [
+      "BF-001",
+      "BF-002",
+      "DNS-001",
+      "SC-001"
+    ],
+    "offline": true
+  },
+  "summary": {
+    "alerts": 5,
+    "by_severity": {
+      "critique": 1,
+      "moyenne": 1,
+      "haute": 3
+    },
+    "iocs": 9,
+    "incidents": 2
+  },
+  "mitre_attack": [
+    {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "url": "https://attack.mitre.org/techniques/T1110/",
+      "rules": [
+        "BF-001"
+      ]
+    },
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "tactic": "Discovery",
+      "url": "https://attack.mitre.org/techniques/T1046/",
+      "rules": [
+        "SC-001"
+      ]
+    },
+    {
+      "id": "T1568.002",
+      "name": "Dynamic Resolution: Domain Generation Algorithms",
+      "tactic": "Command and Control",
+      "url": "https://attack.mitre.org/techniques/T1568/002/",
+      "rules": [
+        "DNS-001"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "INC-192.168.10.139",
+      "src_ip": "192.168.10.139",
+      "severite": "critique",
+      "alert_count": 4,
+      "first_seen": "2026-11-15T22:47:47Z",
+      "last_seen": "2026-11-15T22:55:09Z",
+      "duration_s": 442,
+      "phases": [
+        "Reconnaissance",
+        "Exploitation / accès",
+        "Commande & Contrôle"
+      ],
+      "kill_chain_complete": true,
+      "techniques": [
+        "T1110",
+        "T1046",
+        "T1568.002"
+      ],
+      "rules": [
+        "BF-001",
+        "SC-001",
+        "DNS-001"
+      ],
+      "alert_ids": [
+        "BF-001-192.168.10.139-1794782867",
+        "SC-001-192.168.10.139-1794783201",
+        "BF-001-192.168.10.139-1794783206",
+        "DNS-001-192.168.10.139-1794783264"
+      ],
+      "resume": "L'hôte 192.168.10.139 présente une chaîne d'attaque complète : Reconnaissance → Exploitation / accès → Commande & Contrôle. Compromission probable."
+    },
+    {
+      "incident_id": "INC-192.168.10.141",
+      "src_ip": "192.168.10.141",
+      "severite": "haute",
+      "alert_count": 1,
+      "first_seen": "2026-11-15T22:54:24Z",
+      "last_seen": "2026-11-15T22:55:09Z",
+      "duration_s": 45,
+      "phases": [
+        "Commande & Contrôle"
+      ],
+      "kill_chain_complete": false,
+      "techniques": [
+        "T1568.002"
+      ],
+      "rules": [
+        "DNS-001"
+      ],
+      "alert_ids": [
+        "DNS-001-192.168.10.141-1794783264"
+      ],
+      "resume": "L'hôte 192.168.10.141 : Commande & Contrôle (1 alerte(s))."
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "BF-001-192.168.10.139-1794782867",
+      "rule_id": "BF-001",
+      "titre": "Brute force SSH",
+      "severite": "critique",
+      "attack": "T1110",
+      "killchain": "Exploitation (accès aux identifiants)",
+      "src_ip": "192.168.10.139",
+      "start": 1794782867.314545,
+      "end": 1794782936.538772,
+      "start_iso": "2026-11-15T22:47:47Z",
+      "end_iso": "2026-11-15T22:48:56Z",
+      "metric": "echecs_auth",
+      "value": 55,
+      "threshold": 10.0,
+      "window_s": 60,
+      "evidence_count": 70,
+      "evidence": [
+        {
+          "ts": 1794782867.314545,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:47Z"
+        },
+        {
+          "ts": 1794782867.345679,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:47Z"
+        },
+        {
+          "ts": 1794782867.378184,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:47Z"
+        },
+        {
+          "ts": 1794782867.385195,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:47Z"
+        },
+        {
+          "ts": 1794782869.45257,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:49Z"
+        },
+        {
+          "ts": 1794782869.48113,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:49Z"
+        },
+        {
+          "ts": 1794782869.491596,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:49Z"
+        },
+        {
+          "ts": 1794782869.503642,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:49Z"
+        },
+        {
+          "ts": 1794782871.613109,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:51Z"
+        },
+        {
+          "ts": 1794782871.637455,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:47:51Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "value": "192.168.10.139"
+        }
+      ],
+      "note": "Connexion réussie depuis la même IP après les échecs (compromission possible, compte : labuser)"
+    },
+    {
+      "alert_id": "SC-001-192.168.10.139-1794783201",
+      "rule_id": "SC-001",
+      "titre": "Scan de ports TCP",
+      "severite": "moyenne",
+      "attack": "T1046",
+      "killchain": "Reconnaissance",
+      "src_ip": "192.168.10.139",
+      "start": 1794783201.681649,
+      "end": 1794783204.426059,
+      "start_iso": "2026-11-15T22:53:21Z",
+      "end_iso": "2026-11-15T22:53:24Z",
+      "metric": "ports_distincts",
+      "value": 1000,
+      "threshold": 15.0,
+      "window_s": 10,
+      "evidence_count": 1005,
+      "evidence": [
+        {
+          "ts": 1794783201.681649,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 445,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.681649,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 587,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.681649,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 23,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.681649,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 443,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.681649,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 993,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.681925,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 25,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.682193,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.682788,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 199,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.682788,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 21,
+          "time": "2026-11-15T22:53:21Z"
+        },
+        {
+          "ts": 1794783201.682984,
+          "type": "tcp_syn",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 554,
+          "time": "2026-11-15T22:53:21Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "value": "192.168.10.139"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "alert_id": "BF-001-192.168.10.139-1794783206",
+      "rule_id": "BF-001",
+      "titre": "Brute force SSH",
+      "severite": "haute",
+      "attack": "T1110",
+      "killchain": "Exploitation (accès aux identifiants)",
+      "src_ip": "192.168.10.139",
+      "start": 1794783206.699141,
+      "end": 1794783235.54841,
+      "start_iso": "2026-11-15T22:53:26Z",
+      "end_iso": "2026-11-15T22:53:55Z",
+      "metric": "echecs_auth",
+      "value": 34,
+      "threshold": 10.0,
+      "window_s": 60,
+      "evidence_count": 34,
+      "evidence": [
+        {
+          "ts": 1794783206.699141,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:26Z"
+        },
+        {
+          "ts": 1794783206.718766,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:26Z"
+        },
+        {
+          "ts": 1794783206.728621,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:26Z"
+        },
+        {
+          "ts": 1794783206.737213,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:26Z"
+        },
+        {
+          "ts": 1794783209.183385,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:29Z"
+        },
+        {
+          "ts": 1794783209.20906,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:29Z"
+        },
+        {
+          "ts": 1794783209.215141,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:29Z"
+        },
+        {
+          "ts": 1794783209.234039,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:29Z"
+        },
+        {
+          "ts": 1794783213.034301,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:33Z"
+        },
+        {
+          "ts": 1794783213.081707,
+          "type": "auth_failure",
+          "source": "auth.log",
+          "src_ip": "192.168.10.139",
+          "dst_port": 22,
+          "user": "labuser",
+          "time": "2026-11-15T22:53:33Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "value": "192.168.10.139"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "alert_id": "DNS-001-192.168.10.141-1794783264",
+      "rule_id": "DNS-001",
+      "titre": "Requêtes DNS à forte entropie (DGA / tunnel)",
+      "severite": "haute",
+      "attack": "T1568.002",
+      "killchain": "Command and Control",
+      "src_ip": "192.168.10.141",
+      "start": 1794783264.603663,
+      "end": 1794783309.94429,
+      "start_iso": "2026-11-15T22:54:24Z",
+      "end_iso": "2026-11-15T22:55:09Z",
+      "metric": "domaines_suspects",
+      "value": 8,
+      "threshold": 3.0,
+      "window_s": 300,
+      "evidence_count": 8,
+      "evidence": [
+        {
+          "ts": 1794783264.603663,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "wwaozs078k9ag6xvwen00s.com",
+          "time": "2026-11-15T22:54:24Z"
+        },
+        {
+          "ts": 1794783269.642077,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "jglx1a22ttutxooynhgx0s.com",
+          "time": "2026-11-15T22:54:29Z"
+        },
+        {
+          "ts": 1794783274.677755,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "uqn3vof04hb5aun5j990yq.com",
+          "time": "2026-11-15T22:54:34Z"
+        },
+        {
+          "ts": 1794783279.71658,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "ok68ajfw9xoishcdqgpl7a.com",
+          "time": "2026-11-15T22:54:39Z"
+        },
+        {
+          "ts": 1794783289.773504,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "l5dxz3hz26gov2d50seo06.com",
+          "time": "2026-11-15T22:54:49Z"
+        },
+        {
+          "ts": 1794783299.857936,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "3ehpwq3hzy90km5ikd2z4i.com",
+          "time": "2026-11-15T22:54:59Z"
+        },
+        {
+          "ts": 1794783304.903006,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "y6x76pla65214s6arhve2z.com",
+          "time": "2026-11-15T22:55:04Z"
+        },
+        {
+          "ts": 1794783309.94429,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.141",
+          "dst_ip": "192.168.10.139",
+          "dst_port": 53,
+          "domain": "d2ugrvkgv06oatjop61jqq.com",
+          "time": "2026-11-15T22:55:09Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "wwaozs078k9ag6xvwen00s.com"
+        },
+        {
+          "type": "domain",
+          "value": "jglx1a22ttutxooynhgx0s.com"
+        },
+        {
+          "type": "domain",
+          "value": "uqn3vof04hb5aun5j990yq.com"
+        },
+        {
+          "type": "domain",
+          "value": "ok68ajfw9xoishcdqgpl7a.com"
+        },
+        {
+          "type": "domain",
+          "value": "l5dxz3hz26gov2d50seo06.com"
+        },
+        {
+          "type": "domain",
+          "value": "3ehpwq3hzy90km5ikd2z4i.com"
+        },
+        {
+          "type": "domain",
+          "value": "y6x76pla65214s6arhve2z.com"
+        },
+        {
+          "type": "domain",
+          "value": "d2ugrvkgv06oatjop61jqq.com"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "alert_id": "DNS-001-192.168.10.139-1794783264",
+      "rule_id": "DNS-001",
+      "titre": "Requêtes DNS à forte entropie (DGA / tunnel)",
+      "severite": "haute",
+      "attack": "T1568.002",
+      "killchain": "Command and Control",
+      "src_ip": "192.168.10.139",
+      "start": 1794783264.603752,
+      "end": 1794783309.944235,
+      "start_iso": "2026-11-15T22:54:24Z",
+      "end_iso": "2026-11-15T22:55:09Z",
+      "metric": "domaines_suspects",
+      "value": 8,
+      "threshold": 3.0,
+      "window_s": 300,
+      "evidence_count": 8,
+      "evidence": [
+        {
+          "ts": 1794783264.603752,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "wwaozs078k9ag6xvwen00s.com",
+          "time": "2026-11-15T22:54:24Z"
+        },
+        {
+          "ts": 1794783269.642188,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "jglx1a22ttutxooynhgx0s.com",
+          "time": "2026-11-15T22:54:29Z"
+        },
+        {
+          "ts": 1794783274.677795,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "uqn3vof04hb5aun5j990yq.com",
+          "time": "2026-11-15T22:54:34Z"
+        },
+        {
+          "ts": 1794783279.716631,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "ok68ajfw9xoishcdqgpl7a.com",
+          "time": "2026-11-15T22:54:39Z"
+        },
+        {
+          "ts": 1794783289.773372,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "l5dxz3hz26gov2d50seo06.com",
+          "time": "2026-11-15T22:54:49Z"
+        },
+        {
+          "ts": 1794783299.857873,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "3ehpwq3hzy90km5ikd2z4i.com",
+          "time": "2026-11-15T22:54:59Z"
+        },
+        {
+          "ts": 1794783304.902959,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "y6x76pla65214s6arhve2z.com",
+          "time": "2026-11-15T22:55:04Z"
+        },
+        {
+          "ts": 1794783309.944235,
+          "type": "dns_query",
+          "source": "pcap",
+          "src_ip": "192.168.10.139",
+          "dst_ip": "192.168.10.141",
+          "dst_port": 53,
+          "domain": "d2ugrvkgv06oatjop61jqq.com",
+          "time": "2026-11-15T22:55:09Z"
+        }
+      ],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "wwaozs078k9ag6xvwen00s.com"
+        },
+        {
+          "type": "domain",
+          "value": "jglx1a22ttutxooynhgx0s.com"
+        },
+        {
+          "type": "domain",
+          "value": "uqn3vof04hb5aun5j990yq.com"
+        },
+        {
+          "type": "domain",
+          "value": "ok68ajfw9xoishcdqgpl7a.com"
+        },
+        {
+          "type": "domain",
+          "value": "l5dxz3hz26gov2d50seo06.com"
+        },
+        {
+          "type": "domain",
+          "value": "3ehpwq3hzy90km5ikd2z4i.com"
+        },
+        {
+          "type": "domain",
+          "value": "y6x76pla65214s6arhve2z.com"
+        },
+        {
+          "type": "domain",
+          "value": "d2ugrvkgv06oatjop61jqq.com"
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "enrichment": {
+    "ip:192.168.10.139": {
+      "ioc": "192.168.10.139",
+      "type": "ip",
+      "status": "private",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "adresse interne (non interrogée)"
+    },
+    "domain:wwaozs078k9ag6xvwen00s.com": {
+      "ioc": "wwaozs078k9ag6xvwen00s.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:jglx1a22ttutxooynhgx0s.com": {
+      "ioc": "jglx1a22ttutxooynhgx0s.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:uqn3vof04hb5aun5j990yq.com": {
+      "ioc": "uqn3vof04hb5aun5j990yq.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:ok68ajfw9xoishcdqgpl7a.com": {
+      "ioc": "ok68ajfw9xoishcdqgpl7a.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:l5dxz3hz26gov2d50seo06.com": {
+      "ioc": "l5dxz3hz26gov2d50seo06.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:3ehpwq3hzy90km5ikd2z4i.com": {
+      "ioc": "3ehpwq3hzy90km5ikd2z4i.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:y6x76pla65214s6arhve2z.com": {
+      "ioc": "y6x76pla65214s6arhve2z.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    },
+    "domain:d2ugrvkgv06oatjop61jqq.com": {
+      "ioc": "d2ugrvkgv06oatjop61jqq.com",
+      "type": "domain",
+      "status": "offline_miss",
+      "source": "none",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 0,
+      "reputation": null,
+      "verdict": "absent du cache (mode hors ligne)"
+    }
+  }
+}

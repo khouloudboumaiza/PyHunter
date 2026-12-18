@@ -1,0 +1,45 @@
+{
+  "name": "PyHunter — techniques détectées",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques MITRE ATT&CK détectées par PyHunter (généré automatiquement).",
+  "sorting": 0,
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1568.002",
+      "enabled": true,
+      "color": "#e8590c",
+      "score": 75,
+      "comment": "DNS-ML-001 — Dynamic Resolution: Domain Generation Algorithms (sévérité : haute)"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffe0e0",
+      "#c92a2a"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Détecté par PyHunter",
+      "color": "#c92a2a"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "outil",
+      "value": "PyHunter"
+    },
+    {
+      "name": "alertes",
+      "value": "2"
+    }
+  ]
+}

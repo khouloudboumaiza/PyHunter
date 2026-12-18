@@ -1,0 +1,11 @@
+- id: DNS-ML-001
+  titre: Anomalies DNS (apprentissage automatique)
+  detecteur: dns_ml
+  source: pcap
+  condition: domaines_anomalies >= 2
+  fenetre: 300s
+  severite: haute
+  attack: T1568.002
+  killchain: Command and Control
+  contamination: 0.2
+  min_domaines_entrainement: 8

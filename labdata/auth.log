@@ -1,0 +1,292 @@
+2026-11-15T22:13:11.105595+00:00 victime passwd[1077]: password for 'victime' changed by 'root'
+2026-11-15T22:13:11.137219+00:00 victime systemd-logind[1108]: New seat seat0.
+2026-11-15T22:13:11.137226+00:00 victime systemd-logind[1108]: Watching system buttons on /dev/input/event0 (Power Button)
+2026-11-15T22:13:11.137253+00:00 victime systemd-logind[1108]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+2026-11-15T22:13:11.137311+00:00 victime polkitd[1097]: Loading rules from directory /etc/polkit-1/rules.d
+2026-11-15T22:13:11.137331+00:00 victime polkitd[1097]: Loading rules from directory /usr/share/polkit-1/rules.d
+2026-11-15T22:13:11.137336+00:00 victime polkitd[1097]: Finished loading, compiling and executing 6 rules
+2026-11-15T22:13:11.137354+00:00 victime polkitd[1097]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+2026-11-15T22:15:01.769767+00:00 victime CRON[1368]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-15T22:15:01.777954+00:00 victime CRON[1368]: pam_unix(cron:session): session closed for user root
+2026-11-15T22:15:43.135567+00:00 victime login[1195]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+2026-11-15T22:15:43.136544+00:00 victime login[1195]: PAM adding faulty module: pam_lastlog.so
+2026-11-15T22:15:46.660949+00:00 victime login[1195]: pam_unix(login:session): session opened for user victime(uid=1000) by victime(uid=0)
+2026-11-15T22:15:46.748191+00:00 victime systemd-logind[1108]: New session 2 of user victime.
+2026-11-15T22:15:46.787172+00:00 victime (systemd): pam_unix(systemd-user:session): session opened for user victime(uid=1000) by victime(uid=0)
+2026-11-15T22:16:55.275094+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/timedatectl set-timezone UTC
+2026-11-15T22:16:55.275992+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:16:55.342228+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:17:01.785941+00:00 victime CRON[1531]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-15T22:17:01.795124+00:00 victime CRON[1531]: pam_unix(cron:session): session closed for user root
+2026-11-15T22:17:24.506740+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/apt update
+2026-11-15T22:17:24.507358+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:17:40.682641+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:17:40.696684+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/apt install -y tcpdump
+2026-11-15T22:17:40.698710+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:17:42.180132+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:18:37.690757+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/sbin/adduser labuser
+2026-11-15T22:18:37.692811+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:18:37.807592+00:00 victime groupadd[1854]: group added to /etc/group: name=labuser, GID=1001
+2026-11-15T22:18:37.810002+00:00 victime groupadd[1854]: group added to /etc/gshadow: name=labuser
+2026-11-15T22:18:37.812875+00:00 victime groupadd[1854]: new group: name=labuser, GID=1001
+2026-11-15T22:18:37.842981+00:00 victime useradd[1861]: new user: name=labuser, UID=1001, GID=1001, home=/home/labuser, shell=/bin/bash, from=/dev/pts/0
+2026-11-15T22:19:48.606519+00:00 victime passwd[1875]: pam_unix(passwd:chauthtok): password changed for labuser
+2026-11-15T22:20:10.698384+00:00 victime chfn[1876]: changed user 'labuser' information
+2026-11-15T22:20:14.860406+00:00 victime gpasswd[1884]: members of group users set by root to labuser
+2026-11-15T22:20:14.865540+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:22:40.037739+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/timedatectl set-timezone UTC
+2026-11-15T22:22:40.038648+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:22:40.113775+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:22:55.740805+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/apt update
+2026-11-15T22:22:55.742082+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:23:09.164128+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:23:09.177083+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/apt install -y tcpdump openssh-server
+2026-11-15T22:23:09.178588+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:23:16.350841+00:00 victime useradd[2411]: new user: name=sshd, UID=109, GID=65534, home=/run/sshd, shell=/usr/sbin/nologin, from=none
+2026-11-15T22:23:23.618457+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:25:01.802816+00:00 victime CRON[2597]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-15T22:25:01.809701+00:00 victime CRON[2597]: pam_unix(cron:session): session closed for user root
+2026-11-15T22:35:01.816723+00:00 victime CRON[2610]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-15T22:35:01.825880+00:00 victime CRON[2610]: pam_unix(cron:session): session closed for user root
+2026-11-15T22:45:01.837338+00:00 victime CRON[2624]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-15T22:45:01.843992+00:00 victime CRON[2624]: pam_unix(cron:session): session closed for user root
+2026-11-15T22:45:31.356308+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/tcpdump -i ens34 -w /home/victime/capture.pcap
+2026-11-15T22:45:31.357992+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:47:44.875498+00:00 victime sshd[2642]: Server listening on 0.0.0.0 port 22.
+2026-11-15T22:47:44.875920+00:00 victime sshd[2642]: Server listening on :: port 22.
+2026-11-15T22:47:44.955080+00:00 victime sshd[2643]: Received disconnect from 192.168.10.139 port 60054:11: Bye Bye [preauth]
+2026-11-15T22:47:44.955382+00:00 victime sshd[2643]: Disconnected from authenticating user labuser 192.168.10.139 port 60054 [preauth]
+2026-11-15T22:47:45.424723+00:00 victime sshd[2645]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:47:45.459741+00:00 victime sshd[2647]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:47:45.492846+00:00 victime sshd[2648]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:47:45.500023+00:00 victime sshd[2646]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:47:47.314545+00:00 victime sshd[2645]: Failed password for labuser from 192.168.10.139 port 60066 ssh2
+2026-11-15T22:47:47.345679+00:00 victime sshd[2647]: Failed password for labuser from 192.168.10.139 port 60072 ssh2
+2026-11-15T22:47:47.378184+00:00 victime sshd[2648]: Failed password for labuser from 192.168.10.139 port 60102 ssh2
+2026-11-15T22:47:47.385195+00:00 victime sshd[2646]: Failed password for labuser from 192.168.10.139 port 60086 ssh2
+2026-11-15T22:47:49.452570+00:00 victime sshd[2645]: Failed password for labuser from 192.168.10.139 port 60066 ssh2
+2026-11-15T22:47:49.481130+00:00 victime sshd[2646]: Failed password for labuser from 192.168.10.139 port 60086 ssh2
+2026-11-15T22:47:49.491596+00:00 victime sshd[2648]: Failed password for labuser from 192.168.10.139 port 60102 ssh2
+2026-11-15T22:47:49.503642+00:00 victime sshd[2647]: Failed password for labuser from 192.168.10.139 port 60072 ssh2
+2026-11-15T22:47:51.613109+00:00 victime sshd[2645]: Failed password for labuser from 192.168.10.139 port 60066 ssh2
+2026-11-15T22:47:51.637455+00:00 victime sshd[2648]: Failed password for labuser from 192.168.10.139 port 60102 ssh2
+2026-11-15T22:47:51.647046+00:00 victime sshd[2646]: Failed password for labuser from 192.168.10.139 port 60086 ssh2
+2026-11-15T22:47:51.659482+00:00 victime sshd[2647]: Failed password for labuser from 192.168.10.139 port 60072 ssh2
+2026-11-15T22:47:53.682141+00:00 victime sshd[2646]: Failed password for labuser from 192.168.10.139 port 60086 ssh2
+2026-11-15T22:47:53.688244+00:00 victime sshd[2648]: Failed password for labuser from 192.168.10.139 port 60102 ssh2
+2026-11-15T22:47:53.700381+00:00 victime sshd[2647]: Failed password for labuser from 192.168.10.139 port 60072 ssh2
+2026-11-15T22:47:53.843467+00:00 victime sshd[2645]: Failed password for labuser from 192.168.10.139 port 60066 ssh2
+2026-11-15T22:47:55.798281+00:00 victime sshd[2645]: Failed password for labuser from 192.168.10.139 port 60066 ssh2
+2026-11-15T22:47:55.830053+00:00 victime sshd[2646]: Failed password for labuser from 192.168.10.139 port 60086 ssh2
+2026-11-15T22:47:55.836261+00:00 victime sshd[2648]: Failed password for labuser from 192.168.10.139 port 60102 ssh2
+2026-11-15T22:47:55.848931+00:00 victime sshd[2647]: Failed password for labuser from 192.168.10.139 port 60072 ssh2
+2026-11-15T22:47:58.964902+00:00 victime sshd[2645]: Failed password for labuser from 192.168.10.139 port 60066 ssh2
+2026-11-15T22:47:58.992573+00:00 victime sshd[2647]: Failed password for labuser from 192.168.10.139 port 60072 ssh2
+2026-11-15T22:47:59.001405+00:00 victime sshd[2648]: Failed password for labuser from 192.168.10.139 port 60102 ssh2
+2026-11-15T22:47:59.014257+00:00 victime sshd[2646]: Failed password for labuser from 192.168.10.139 port 60086 ssh2
+2026-11-15T22:48:00.948303+00:00 victime sshd[2645]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 60066 ssh2 [preauth]
+2026-11-15T22:48:00.948558+00:00 victime sshd[2645]: Disconnecting authenticating user labuser 192.168.10.139 port 60066: Too many authentication failures [preauth]
+2026-11-15T22:48:00.950071+00:00 victime sshd[2645]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:00.950165+00:00 victime sshd[2645]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:00.973968+00:00 victime sshd[2648]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 60102 ssh2 [preauth]
+2026-11-15T22:48:00.974232+00:00 victime sshd[2648]: Disconnecting authenticating user labuser 192.168.10.139 port 60102: Too many authentication failures [preauth]
+2026-11-15T22:48:00.974371+00:00 victime sshd[2648]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:00.974469+00:00 victime sshd[2648]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:00.987115+00:00 victime sshd[2647]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 60072 ssh2 [preauth]
+2026-11-15T22:48:00.987348+00:00 victime sshd[2647]: Disconnecting authenticating user labuser 192.168.10.139 port 60072: Too many authentication failures [preauth]
+2026-11-15T22:48:00.987533+00:00 victime sshd[2647]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:00.987741+00:00 victime sshd[2647]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:00.997031+00:00 victime sshd[2646]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 60086 ssh2 [preauth]
+2026-11-15T22:48:00.998259+00:00 victime sshd[2646]: Disconnecting authenticating user labuser 192.168.10.139 port 60086: Too many authentication failures [preauth]
+2026-11-15T22:48:00.998490+00:00 victime sshd[2646]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:00.998596+00:00 victime sshd[2646]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:01.159657+00:00 victime sshd[2653]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:01.175204+00:00 victime sshd[2655]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:01.190614+00:00 victime sshd[2656]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:01.196776+00:00 victime sshd[2658]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:02.907609+00:00 victime sshd[2653]: Failed password for labuser from 192.168.10.139 port 45650 ssh2
+2026-11-15T22:48:02.923364+00:00 victime sshd[2655]: Failed password for labuser from 192.168.10.139 port 45664 ssh2
+2026-11-15T22:48:02.942161+00:00 victime sshd[2656]: Failed password for labuser from 192.168.10.139 port 45666 ssh2
+2026-11-15T22:48:02.946201+00:00 victime sshd[2658]: Failed password for labuser from 192.168.10.139 port 45668 ssh2
+2026-11-15T22:48:05.052919+00:00 victime sshd[2653]: Failed password for labuser from 192.168.10.139 port 45650 ssh2
+2026-11-15T22:48:05.107554+00:00 victime sshd[2656]: Failed password for labuser from 192.168.10.139 port 45666 ssh2
+2026-11-15T22:48:05.116336+00:00 victime sshd[2655]: Failed password for labuser from 192.168.10.139 port 45664 ssh2
+2026-11-15T22:48:05.128388+00:00 victime sshd[2658]: Failed password for labuser from 192.168.10.139 port 45668 ssh2
+2026-11-15T22:48:05.573897+00:00 victime sshd[2656]: Connection closed by authenticating user labuser 192.168.10.139 port 45666 [preauth]
+2026-11-15T22:48:05.574130+00:00 victime sshd[2656]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:06.874008+00:00 victime sshd[2653]: Failed password for labuser from 192.168.10.139 port 45650 ssh2
+2026-11-15T22:48:06.895202+00:00 victime sshd[2655]: Failed password for labuser from 192.168.10.139 port 45664 ssh2
+2026-11-15T22:48:06.917621+00:00 victime sshd[2658]: Failed password for labuser from 192.168.10.139 port 45668 ssh2
+2026-11-15T22:48:07.758699+00:00 victime sshd[2653]: Connection closed by authenticating user labuser 192.168.10.139 port 45650 [preauth]
+2026-11-15T22:48:07.759918+00:00 victime sshd[2653]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:07.773364+00:00 victime sshd[2655]: Connection closed by authenticating user labuser 192.168.10.139 port 45664 [preauth]
+2026-11-15T22:48:07.773663+00:00 victime sshd[2655]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:07.796244+00:00 victime sshd[2658]: Connection closed by authenticating user labuser 192.168.10.139 port 45668 [preauth]
+2026-11-15T22:48:07.796514+00:00 victime sshd[2658]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:33.869389+00:00 victime sshd[2661]: Received disconnect from 192.168.10.139 port 59772:11: Bye Bye [preauth]
+2026-11-15T22:48:33.869707+00:00 victime sshd[2661]: Disconnected from authenticating user labuser 192.168.10.139 port 59772 [preauth]
+2026-11-15T22:48:34.291320+00:00 victime sshd[2663]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:34.302359+00:00 victime sshd[2666]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:34.316300+00:00 victime sshd[2665]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:34.320361+00:00 victime sshd[2664]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:35.905341+00:00 victime sshd[2663]: Failed password for labuser from 192.168.10.139 port 59786 ssh2
+2026-11-15T22:48:35.916660+00:00 victime sshd[2666]: Failed password for labuser from 192.168.10.139 port 59806 ssh2
+2026-11-15T22:48:35.931396+00:00 victime sshd[2665]: Failed password for labuser from 192.168.10.139 port 59804 ssh2
+2026-11-15T22:48:35.934305+00:00 victime sshd[2664]: Failed password for labuser from 192.168.10.139 port 59794 ssh2
+2026-11-15T22:48:38.117601+00:00 victime sshd[2663]: Failed password for labuser from 192.168.10.139 port 59786 ssh2
+2026-11-15T22:48:38.126854+00:00 victime sshd[2666]: Failed password for labuser from 192.168.10.139 port 59806 ssh2
+2026-11-15T22:48:38.140549+00:00 victime sshd[2664]: Failed password for labuser from 192.168.10.139 port 59794 ssh2
+2026-11-15T22:48:38.149836+00:00 victime sshd[2665]: Failed password for labuser from 192.168.10.139 port 59804 ssh2
+2026-11-15T22:48:40.891070+00:00 victime sshd[2663]: Failed password for labuser from 192.168.10.139 port 59786 ssh2
+2026-11-15T22:48:40.922240+00:00 victime sshd[2666]: Failed password for labuser from 192.168.10.139 port 59806 ssh2
+2026-11-15T22:48:40.925358+00:00 victime sshd[2664]: Failed password for labuser from 192.168.10.139 port 59794 ssh2
+2026-11-15T22:48:40.938434+00:00 victime sshd[2665]: Failed password for labuser from 192.168.10.139 port 59804 ssh2
+2026-11-15T22:48:45.057760+00:00 victime sshd[2663]: Failed password for labuser from 192.168.10.139 port 59786 ssh2
+2026-11-15T22:48:45.124536+00:00 victime sshd[2664]: Failed password for labuser from 192.168.10.139 port 59794 ssh2
+2026-11-15T22:48:45.150462+00:00 victime sshd[2666]: Failed password for labuser from 192.168.10.139 port 59806 ssh2
+2026-11-15T22:48:45.168948+00:00 victime sshd[2665]: Failed password for labuser from 192.168.10.139 port 59804 ssh2
+2026-11-15T22:48:47.197656+00:00 victime sshd[2663]: Failed password for labuser from 192.168.10.139 port 59786 ssh2
+2026-11-15T22:48:47.254320+00:00 victime sshd[2665]: Failed password for labuser from 192.168.10.139 port 59804 ssh2
+2026-11-15T22:48:47.257296+00:00 victime sshd[2666]: Failed password for labuser from 192.168.10.139 port 59806 ssh2
+2026-11-15T22:48:47.272287+00:00 victime sshd[2664]: Failed password for labuser from 192.168.10.139 port 59794 ssh2
+2026-11-15T22:48:49.379109+00:00 victime sshd[2663]: Failed password for labuser from 192.168.10.139 port 59786 ssh2
+2026-11-15T22:48:49.429912+00:00 victime sshd[2665]: Failed password for labuser from 192.168.10.139 port 59804 ssh2
+2026-11-15T22:48:49.434750+00:00 victime sshd[2666]: Failed password for labuser from 192.168.10.139 port 59806 ssh2
+2026-11-15T22:48:49.448343+00:00 victime sshd[2664]: Failed password for labuser from 192.168.10.139 port 59794 ssh2
+2026-11-15T22:48:49.830219+00:00 victime sshd[2663]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 59786 ssh2 [preauth]
+2026-11-15T22:48:49.830377+00:00 victime sshd[2663]: Disconnecting authenticating user labuser 192.168.10.139 port 59786: Too many authentication failures [preauth]
+2026-11-15T22:48:49.830538+00:00 victime sshd[2663]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:49.830588+00:00 victime sshd[2663]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:49.850699+00:00 victime sshd[2666]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 59806 ssh2 [preauth]
+2026-11-15T22:48:49.850922+00:00 victime sshd[2666]: Disconnecting authenticating user labuser 192.168.10.139 port 59806: Too many authentication failures [preauth]
+2026-11-15T22:48:49.851045+00:00 victime sshd[2666]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:49.851105+00:00 victime sshd[2666]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:49.863880+00:00 victime sshd[2664]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 59794 ssh2 [preauth]
+2026-11-15T22:48:49.864099+00:00 victime sshd[2664]: Disconnecting authenticating user labuser 192.168.10.139 port 59794: Too many authentication failures [preauth]
+2026-11-15T22:48:49.864267+00:00 victime sshd[2664]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:49.864331+00:00 victime sshd[2664]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:49.879244+00:00 victime sshd[2665]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 59804 ssh2 [preauth]
+2026-11-15T22:48:49.879480+00:00 victime sshd[2665]: Disconnecting authenticating user labuser 192.168.10.139 port 59804: Too many authentication failures [preauth]
+2026-11-15T22:48:49.879599+00:00 victime sshd[2665]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:49.879661+00:00 victime sshd[2665]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:48:49.988343+00:00 victime sshd[2671]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:50.038096+00:00 victime sshd[2676]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:50.051364+00:00 victime sshd[2673]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:50.059681+00:00 victime sshd[2674]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:51.995350+00:00 victime sshd[2671]: Failed password for labuser from 192.168.10.139 port 59380 ssh2
+2026-11-15T22:48:52.045289+00:00 victime sshd[2676]: Failed password for labuser from 192.168.10.139 port 59412 ssh2
+2026-11-15T22:48:52.057184+00:00 victime sshd[2673]: Failed password for labuser from 192.168.10.139 port 59390 ssh2
+2026-11-15T22:48:52.065600+00:00 victime sshd[2674]: Failed password for labuser from 192.168.10.139 port 59404 ssh2
+2026-11-15T22:48:54.031686+00:00 victime sshd[2671]: Failed password for labuser from 192.168.10.139 port 59380 ssh2
+2026-11-15T22:48:54.061015+00:00 victime sshd[2676]: Failed password for labuser from 192.168.10.139 port 59412 ssh2
+2026-11-15T22:48:54.066175+00:00 victime sshd[2673]: Failed password for labuser from 192.168.10.139 port 59390 ssh2
+2026-11-15T22:48:54.068115+00:00 victime sshd[2674]: Failed password for labuser from 192.168.10.139 port 59404 ssh2
+2026-11-15T22:48:54.446615+00:00 victime sshd[2676]: Connection closed by authenticating user labuser 192.168.10.139 port 59412 [preauth]
+2026-11-15T22:48:54.446935+00:00 victime sshd[2676]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:56.505904+00:00 victime sshd[2671]: Failed password for labuser from 192.168.10.139 port 59380 ssh2
+2026-11-15T22:48:56.507265+00:00 victime sshd[2673]: Failed password for labuser from 192.168.10.139 port 59390 ssh2
+2026-11-15T22:48:56.538772+00:00 victime sshd[2674]: Failed password for labuser from 192.168.10.139 port 59404 ssh2
+2026-11-15T22:48:56.632888+00:00 victime sshd[2671]: Connection closed by authenticating user labuser 192.168.10.139 port 59380 [preauth]
+2026-11-15T22:48:56.633077+00:00 victime sshd[2671]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:56.659890+00:00 victime sshd[2673]: Connection closed by authenticating user labuser 192.168.10.139 port 59390 [preauth]
+2026-11-15T22:48:56.661220+00:00 victime sshd[2673]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:48:56.667937+00:00 victime sshd[2674]: Connection closed by authenticating user labuser 192.168.10.139 port 59404 [preauth]
+2026-11-15T22:48:56.668192+00:00 victime sshd[2674]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:50:05.552018+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:50:14.939558+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/passwd labuser
+2026-11-15T22:50:14.941516+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:50:24.453942+00:00 victime passwd[2686]: pam_unix(passwd:chauthtok): password changed for labuser
+2026-11-15T22:50:24.457134+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:52:12.243207+00:00 victime sshd[2691]: Accepted password for labuser from 127.0.0.1 port 34008 ssh2
+2026-11-15T22:52:12.245880+00:00 victime sshd[2691]: pam_unix(sshd:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+2026-11-15T22:52:12.267247+00:00 victime systemd-logind[1108]: New session 8 of user labuser.
+2026-11-15T22:52:12.329499+00:00 victime (systemd): pam_unix(systemd-user:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+2026-11-15T22:52:17.606279+00:00 victime sshd[2761]: Received disconnect from 127.0.0.1 port 34008:11: disconnected by user
+2026-11-15T22:52:17.606496+00:00 victime sshd[2761]: Disconnected from user labuser 127.0.0.1 port 34008
+2026-11-15T22:52:17.607424+00:00 victime sshd[2691]: pam_unix(sshd:session): session closed for user labuser
+2026-11-15T22:52:17.616036+00:00 victime systemd-logind[1108]: Session 8 logged out. Waiting for processes to exit.
+2026-11-15T22:52:17.617353+00:00 victime systemd-logind[1108]: Removed session 8.
+2026-11-15T22:53:04.127575+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/tcpdump -i ens34 -w /home/victime/capture.pcap
+2026-11-15T22:53:04.131250+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:53:24.208397+00:00 victime sshd[2784]: Received disconnect from 192.168.10.139 port 49196:11: Bye Bye [preauth]
+2026-11-15T22:53:24.209312+00:00 victime sshd[2784]: Disconnected from authenticating user labuser 192.168.10.139 port 49196 [preauth]
+2026-11-15T22:53:24.603911+00:00 victime sshd[2786]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:24.627344+00:00 victime sshd[2788]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:24.637223+00:00 victime sshd[2789]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:24.646178+00:00 victime sshd[2787]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:26.699141+00:00 victime sshd[2786]: Failed password for labuser from 192.168.10.139 port 49206 ssh2
+2026-11-15T22:53:26.718766+00:00 victime sshd[2788]: Failed password for labuser from 192.168.10.139 port 49210 ssh2
+2026-11-15T22:53:26.728621+00:00 victime sshd[2789]: Failed password for labuser from 192.168.10.139 port 49226 ssh2
+2026-11-15T22:53:26.737213+00:00 victime sshd[2787]: Failed password for labuser from 192.168.10.139 port 49204 ssh2
+2026-11-15T22:53:29.183385+00:00 victime sshd[2786]: Failed password for labuser from 192.168.10.139 port 49206 ssh2
+2026-11-15T22:53:29.209060+00:00 victime sshd[2788]: Failed password for labuser from 192.168.10.139 port 49210 ssh2
+2026-11-15T22:53:29.215141+00:00 victime sshd[2789]: Failed password for labuser from 192.168.10.139 port 49226 ssh2
+2026-11-15T22:53:29.234039+00:00 victime sshd[2787]: Failed password for labuser from 192.168.10.139 port 49204 ssh2
+2026-11-15T22:53:33.034301+00:00 victime sshd[2786]: Failed password for labuser from 192.168.10.139 port 49206 ssh2
+2026-11-15T22:53:33.081707+00:00 victime sshd[2788]: Failed password for labuser from 192.168.10.139 port 49210 ssh2
+2026-11-15T22:53:33.090929+00:00 victime sshd[2789]: Failed password for labuser from 192.168.10.139 port 49226 ssh2
+2026-11-15T22:53:33.125048+00:00 victime sshd[2787]: Failed password for labuser from 192.168.10.139 port 49204 ssh2
+2026-11-15T22:53:35.834649+00:00 victime sshd[2786]: Failed password for labuser from 192.168.10.139 port 49206 ssh2
+2026-11-15T22:53:35.880033+00:00 victime sshd[2787]: Failed password for labuser from 192.168.10.139 port 49204 ssh2
+2026-11-15T22:53:35.892283+00:00 victime sshd[2789]: Failed password for labuser from 192.168.10.139 port 49226 ssh2
+2026-11-15T22:53:35.906972+00:00 victime sshd[2788]: Failed password for labuser from 192.168.10.139 port 49210 ssh2
+2026-11-15T22:53:40.548467+00:00 victime sshd[2789]: Failed password for labuser from 192.168.10.139 port 49226 ssh2
+2026-11-15T22:53:40.569647+00:00 victime sshd[2786]: Failed password for labuser from 192.168.10.139 port 49206 ssh2
+2026-11-15T22:53:40.600634+00:00 victime sshd[2788]: Failed password for labuser from 192.168.10.139 port 49210 ssh2
+2026-11-15T22:53:40.606760+00:00 victime sshd[2787]: Failed password for labuser from 192.168.10.139 port 49204 ssh2
+2026-11-15T22:53:44.399349+00:00 victime sshd[2786]: Failed password for labuser from 192.168.10.139 port 49206 ssh2
+2026-11-15T22:53:44.442351+00:00 victime sshd[2788]: Failed password for labuser from 192.168.10.139 port 49210 ssh2
+2026-11-15T22:53:44.454638+00:00 victime sshd[2789]: Failed password for labuser from 192.168.10.139 port 49226 ssh2
+2026-11-15T22:53:44.478644+00:00 victime sshd[2787]: Failed password for labuser from 192.168.10.139 port 49204 ssh2
+2026-11-15T22:53:44.650421+00:00 victime sshd[2786]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 49206 ssh2 [preauth]
+2026-11-15T22:53:44.650644+00:00 victime sshd[2786]: Disconnecting authenticating user labuser 192.168.10.139 port 49206: Too many authentication failures [preauth]
+2026-11-15T22:53:44.650731+00:00 victime sshd[2786]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.650781+00:00 victime sshd[2786]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:53:44.672999+00:00 victime sshd[2789]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 49226 ssh2 [preauth]
+2026-11-15T22:53:44.673320+00:00 victime sshd[2789]: Disconnecting authenticating user labuser 192.168.10.139 port 49226: Too many authentication failures [preauth]
+2026-11-15T22:53:44.673404+00:00 victime sshd[2789]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.673540+00:00 victime sshd[2789]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:53:44.685949+00:00 victime sshd[2788]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 49210 ssh2 [preauth]
+2026-11-15T22:53:44.686053+00:00 victime sshd[2788]: Disconnecting authenticating user labuser 192.168.10.139 port 49210: Too many authentication failures [preauth]
+2026-11-15T22:53:44.689271+00:00 victime sshd[2788]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.689368+00:00 victime sshd[2788]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:53:44.697913+00:00 victime sshd[2787]: error: maximum authentication attempts exceeded for labuser from 192.168.10.139 port 49204 ssh2 [preauth]
+2026-11-15T22:53:44.698293+00:00 victime sshd[2787]: Disconnecting authenticating user labuser 192.168.10.139 port 49204: Too many authentication failures [preauth]
+2026-11-15T22:53:44.698410+00:00 victime sshd[2787]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.698505+00:00 victime sshd[2787]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-11-15T22:53:44.886681+00:00 victime sshd[2794]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.895043+00:00 victime sshd[2797]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.901319+00:00 victime sshd[2796]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:44.917486+00:00 victime sshd[2799]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:47.058101+00:00 victime sshd[2794]: Failed password for labuser from 192.168.10.139 port 50500 ssh2
+2026-11-15T22:53:47.066636+00:00 victime sshd[2797]: Failed password for labuser from 192.168.10.139 port 50510 ssh2
+2026-11-15T22:53:47.071461+00:00 victime sshd[2796]: Failed password for labuser from 192.168.10.139 port 50508 ssh2
+2026-11-15T22:53:47.089226+00:00 victime sshd[2799]: Failed password for labuser from 192.168.10.139 port 50520 ssh2
+2026-11-15T22:53:51.867232+00:00 victime sshd[2796]: Failed password for labuser from 192.168.10.139 port 50508 ssh2
+2026-11-15T22:53:51.873530+00:00 victime sshd[2794]: Failed password for labuser from 192.168.10.139 port 50500 ssh2
+2026-11-15T22:53:51.900062+00:00 victime sshd[2797]: Failed password for labuser from 192.168.10.139 port 50510 ssh2
+2026-11-15T22:53:51.907309+00:00 victime sshd[2799]: Failed password for labuser from 192.168.10.139 port 50520 ssh2
+2026-11-15T22:53:53.768064+00:00 victime sshd[2799]: Connection closed by authenticating user labuser 192.168.10.139 port 50520 [preauth]
+2026-11-15T22:53:53.768353+00:00 victime sshd[2799]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:53.874390+00:00 victime sshd[2797]: Accepted password for labuser from 192.168.10.139 port 50510 ssh2
+2026-11-15T22:53:53.878727+00:00 victime sshd[2797]: pam_unix(sshd:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+2026-11-15T22:53:53.910563+00:00 victime systemd-logind[1108]: New session 10 of user labuser.
+2026-11-15T22:53:53.959769+00:00 victime (systemd): pam_unix(systemd-user:session): session opened for user labuser(uid=1001) by labuser(uid=0)
+2026-11-15T22:53:55.053409+00:00 victime sshd[2797]: pam_unix(sshd:session): session closed for user labuser
+2026-11-15T22:53:55.061692+00:00 victime systemd-logind[1108]: Session 10 logged out. Waiting for processes to exit.
+2026-11-15T22:53:55.064637+00:00 victime systemd-logind[1108]: Removed session 10.
+2026-11-15T22:53:55.528654+00:00 victime sshd[2796]: Failed password for labuser from 192.168.10.139 port 50508 ssh2
+2026-11-15T22:53:55.548410+00:00 victime sshd[2794]: Failed password for labuser from 192.168.10.139 port 50500 ssh2
+2026-11-15T22:53:55.963292+00:00 victime sshd[2794]: Connection closed by authenticating user labuser 192.168.10.139 port 50500 [preauth]
+2026-11-15T22:53:55.963504+00:00 victime sshd[2794]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:53:55.967875+00:00 victime sshd[2796]: Connection closed by authenticating user labuser 192.168.10.139 port 50508 [preauth]
+2026-11-15T22:53:55.968031+00:00 victime sshd[2796]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.10.139  user=labuser
+2026-11-15T22:54:05.155836+00:00 victime (sd-pam): pam_unix(systemd-user:session): session closed for user labuser
+2026-11-15T22:55:01.851884+00:00 victime CRON[2879]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-15T22:55:01.859474+00:00 victime CRON[2879]: pam_unix(cron:session): session closed for user root
+2026-11-15T22:57:51.176762+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:58:20.510111+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/chown victime /home/victime/capture.pcap
+2026-11-15T22:58:20.533863+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
+2026-11-15T22:58:20.590738+00:00 victime sudo: pam_unix(sudo:session): session closed for user root
+2026-11-15T22:59:08.719299+00:00 victime sudo:  victime : TTY=tty1 ; PWD=/home/victime ; USER=root ; COMMAND=/usr/bin/cp /var/log/auth.log /home/victime/auth.log
+2026-11-15T22:59:08.720672+00:00 victime sudo: pam_unix(sudo:session): session opened for user root(uid=0) by victime(uid=1000)
